@@ -57,13 +57,6 @@ def load_i18n_en():
         return {}
     return json.loads(I18N_EN.read_text(encoding="utf-8"))
 
-
-def load_i18n_en():
-    """英文措辞（data/i18n-en.json）。缺文件/缺键时回退中文，模块事实不因此分裂。"""
-    if not I18N_EN.exists():
-        return {}
-    return json.loads(I18N_EN.read_text(encoding="utf-8"))
-
 # 仓间依赖（intra-matrix）读 modules.json 的 dependsOn 字段，不再在本文件维护。
 #
 # 之前这里硬编码过一份 INTRA_DEPS，那是手抄的第二份依赖数据 —— 退役/新增模块时

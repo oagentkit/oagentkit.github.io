@@ -2,7 +2,7 @@
 /**
  * oagentkit 模块依赖关系图。
  *
- * 布局：tier 3 在顶、tier 0 在底，箭头由「依赖方」指向「被依赖方」——读作
+ * 布局：tier 数越大越靠顶、tier 0 在底，箭头由「依赖方」指向「被依赖方」——读作
  * 「上层坐在下层之上」，与矩阵「自底向上」的口径一致。分层由 tier 唯一决定，
  * 所以布局是确定的，不需要力导向。
  *
@@ -13,12 +13,14 @@
  * data/modules.json 生成，与矩阵表共用同一份 INTRA_DEPS，两者不会漂移。
  */
 import { computed, ref } from 'vue'
+import { useData } from 'vitepress'
 import graphData from '../../graph-data.json'
 
 interface GraphNode {
   repo: string
   tier: number
   desc: string
+  descEn: string
   packages: number
   eino: boolean
   href: string
@@ -27,6 +29,39 @@ interface GraphEdge {
   from: string
   to: string
 }
+
+// 文案随 locale 切换：中文站点在 root，英文在 /en/。tier/节点的英文措辞
+// 来自生成物 graph-data.json（源 data/i18n-en.json），与矩阵表同一出口。
+const { localeIndex } = useData()
+const isEn = computed(() => localeIndex.value === 'en')
+const ui = computed(() =>
+  isEn.value
+    ? {
+        hint: 'Hover to inspect deps · click to open the module page',
+        dependsOn: 'depends on',
+        dependedBy: 'depended by',
+        none: 'none',
+        noneLeaf: 'none (leaf in the matrix)',
+        aria:
+          'oagentkit module dependency graph: 16 modules in six tiers (tier 0 to 5); arrows point to the dependency',
+        pkgs: 'pkgs',
+        legendPure: 'pure Go module',
+        legendEino: 'depends directly on eino (framework layer)',
+        legendNote: 'arrow direction = dependent → dependency · tier N must not depend on tier > N'
+      }
+    : {
+        hint: '悬停看依赖 · 点击进模块页',
+        dependsOn: '依赖',
+        dependedBy: '被依赖',
+        none: '无',
+        noneLeaf: '无（矩阵叶子）',
+        aria: 'oagentkit 模块依赖关系图：16 个模块按 tier 0 到 5 分六层，箭头指向被依赖的模块',
+        pkgs: '包',
+        legendPure: '纯 Go 模块',
+        legendEino: '直接依赖 eino（框架层）',
+        legendNote: '箭头方向 = 依赖方 → 被依赖方 · tier N 不得依赖 tier > N'
+      }
+)
 
 const NODE_W = 138
 const NODE_H = 46
@@ -39,7 +74,11 @@ const PAD_B = 18
 
 const nodes = (graphData as { nodes: GraphNode[] }).nodes
 const edges = (graphData as { edges: GraphEdge[] }).edges
-const tiers = (graphData as { tiers: { tier: number; label: string; desc: string }[] }).tiers
+const tiers = (
+  graphData as {
+    tiers: { tier: number; label: string; desc: string; labelEn: string; descEn: string }[]
+  }
+).tiers
 const dependents = (graphData as { dependents: Record<string, string[]> }).dependents
 
 // 同一层内按需排列：让连线尽量短、尽量不交叉 —— 边数少的放中间优先。
@@ -127,7 +166,7 @@ const focusDetail = computed(() => {
   const up = dependentsOf(repo)
   return {
     repo,
-    desc: n.desc,
+    desc: isEn.value ? n.descEn : n.desc,
     packages: n.packages,
     eino: n.eino,
     deps: d,
@@ -139,23 +178,23 @@ const focusDetail = computed(() => {
 <template>
   <div class="dg" @mouseleave="hover = null">
     <div class="dg-head">
-      <span class="dg-hint">悬停看依赖 · 点击进模块页</span>
+      <span class="dg-hint">{{ ui.hint }}</span>
       <span v-if="focusDetail" class="dg-detail">
         <strong>{{ focusDetail.repo }}</strong>
         <span class="dg-desc">{{ focusDetail.desc }}</span>
         <span class="dg-relation">
-          依赖
+          {{ ui.dependsOn }}
           <template v-if="focusDetail.deps.length">
             <a v-for="d in focusDetail.deps" :key="d" :href="`/modules/${d}.html`" @mouseenter="hover = d">{{ d }}</a>
           </template>
-          <em v-else>无</em>
+          <em v-else>{{ ui.none }}</em>
         </span>
         <span class="dg-relation">
-          被依赖
+          {{ ui.dependedBy }}
           <template v-if="focusDetail.dependents.length">
             <a v-for="d in focusDetail.dependents" :key="d" :href="`/modules/${d}.html`" @mouseenter="hover = d">{{ d }}</a>
           </template>
-          <em v-else>无（矩阵叶子）</em>
+          <em v-else>{{ ui.noneLeaf }}</em>
         </span>
       </span>
     </div>
@@ -167,7 +206,7 @@ const focusDetail = computed(() => {
         :width="width"
         :height="height"
         role="img"
-        aria-label="oagentkit 模块依赖关系图：16 个模块按 tier 分层，箭头指向被依赖的模块"
+        :aria-label="ui.aria"
       >
         <defs>
           <marker id="dg-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
@@ -192,10 +231,10 @@ const focusDetail = computed(() => {
             rx="10"
           />
           <text class="dg-tier" :x="PAD_L - 26" :y="PAD_T + i * (NODE_H + V_GAP) + NODE_H / 2 - 2">
-            {{ row.label }}
+            {{ isEn ? row.labelEn : row.label }}
           </text>
           <text class="dg-tier-sub" :x="PAD_L - 26" :y="PAD_T + i * (NODE_H + V_GAP) + NODE_H / 2 + 14">
-            {{ row.desc }}
+            {{ isEn ? row.descEn : row.desc }}
           </text>
         </g>
 
@@ -225,8 +264,8 @@ const focusDetail = computed(() => {
           >
             <rect class="dg-node-box" :width="NODE_W" :height="NODE_H" rx="9" />
             <text class="dg-repo" :x="NODE_W / 2" :y="n.eino ? 20 : NODE_H / 2 + 5">{{ n.repo }}</text>
-            <text v-if="n.eino" class="dg-meta" :x="NODE_W / 2" :y="36">{{ n.packages }} 包 · eino</text>
-            <text v-else class="dg-meta" :x="NODE_W / 2" :y="NODE_H / 2 + 21">{{ n.packages }} 包</text>
+            <text v-if="n.eino" class="dg-meta" :x="NODE_W / 2" :y="36">{{ n.packages }} {{ ui.pkgs }} · eino</text>
+            <text v-else class="dg-meta" :x="NODE_W / 2" :y="NODE_H / 2 + 21">{{ n.packages }} {{ ui.pkgs }}</text>
             <circle v-if="n.eino" class="dg-eino-dot" :cx="NODE_W - 13" cy="13" r="3.5" />
           </g>
         </a>
@@ -234,9 +273,9 @@ const focusDetail = computed(() => {
     </div>
 
     <div class="dg-legend">
-      <span><i class="sw sw-plain" />纯 Go 模块</span>
-      <span><i class="sw sw-eino" />直接依赖 eino（框架层）</span>
-      <span class="dg-legend-note">箭头方向 = 依赖方 → 被依赖方 · tier N 不得依赖 tier &gt; N</span>
+      <span><i class="sw sw-plain" />{{ ui.legendPure }}</span>
+      <span><i class="sw sw-eino" />{{ ui.legendEino }}</span>
+      <span class="dg-legend-note">{{ ui.legendNote }}</span>
     </div>
   </div>
 </template>

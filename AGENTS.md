@@ -9,15 +9,19 @@
 
 ```
 docs/
-├── .vitepress/config.mts      站点配置：导航、侧边栏、主题色、editLink
+├── .vitepress/config.mts      站点配置：导航、侧边栏、主题色、editLink、双语 locales
 ├── .vitepress/modules-nav.json 生成物（14 模块的侧边栏数据）
 ├── .vitepress/graph-data.json  生成物（依赖图数据：tiers / nodes / edges / dependents）
+├── .vitepress/theme/lang.ts    按系统语言自动选中文/英文 + 语言切换器共用逻辑
 ├── index.md                    首页（矩阵表由 parts/matrix-table.md 注入）
 ├── guide/                      8 篇指南（手写，不受生成物约束）
 ├── modules/                    14 个模块页 —— 生成物
 ├── parts/matrix-table.md       首页矩阵表 —— 生成物
+├── en/                         英文镜像（/en/ locale）：index.md + guide/ 手写翻译
+│   └── parts/matrix-table.md   英文首页矩阵表 —— 生成物
 └── public/                     原样拷贝：llms.txt / versions.json / logo.svg / robots.txt
 data/modules.json               站点侧模块数据源（matrix-tools 的副本）
+data/i18n-en.json               站点侧英文措辞（生成器用；缺键回退中文，不承载模块事实）
 scripts/gen_module_pages.py     页面 + 依赖图数据生成器
 ```
 
@@ -41,7 +45,7 @@ scripts/gen_module_pages.py     页面 + 依赖图数据生成器
 
 ### 生成物不许手改
 
-以下 **22 个文件**由 `data/modules.json` 生成（`npm run gen:modules` 实时数，写死的
+以下 **23 个文件**由 `data/modules.json` 生成（`npm run gen:modules` 实时数，写死的
 计数会随矩阵增长变假——本仓有过 17 vs 22 的陈旧实录），**手改会被 CI 直接拦下**
 （`python3 scripts/gen_module_pages.py --check`，在两个 workflow 里各跑一次：
 `.github/workflows/build.yml` 拦 **PR**、`.github/workflows/pages.yml` 拦 **push main**）：
@@ -49,6 +53,7 @@ scripts/gen_module_pages.py     页面 + 依赖图数据生成器
 ```
 docs/modules/*.md（16 个模块页 + docs/modules/index.md）
 docs/parts/matrix-table.md
+docs/en/parts/matrix-table.md
 docs/reference/packages.md、docs/reference/pitfalls.md
 docs/.vitepress/modules-nav.json
 docs/.vitepress/graph-data.json
@@ -78,7 +83,7 @@ python3 scripts/gen_module_pages.py --check   # CI 的校验命令：生成物�
 npm run gen:modules                          # 如上一步报不同步，改数据源后重新生成
 ```
 
-`--check` 必须输出 `OK：17 个生成文件均与 modules.json 同步` 才算通过。
+`--check` 必须输出 `OK：23 个生成文件均与 modules.json 同步` 才算通过。
 CI 还会跑 `npm ci` + `npm run docs:build`，并断言 `docs/.vitepress/dist/guide/ai-agent.html` 存在 ——
 在 **PR**（`build.yml`，只构建不部署）与 **push main**（`pages.yml`，构建后部署）两条路径上都跑。
 
@@ -87,6 +92,18 @@ CI 还会跑 `npm ci` + `npm run docs:build`，并断言 `docs/.vitepress/dist/g
 - 站内链接一律带 `.html` 后缀（`config.mts` 里 `cleanUrls: false`）。
   GitHub Pages 是静态托管、没有 rewrite 兜底，不带后缀的 URL 会 404。
 - 改页面结构时注意 `guide/ai-agent.html` 有 CI 断言守着。
+
+### 双语（zh-CN / en-US）
+
+- root locale 是中文，`docs/en/` 是英文镜像。**英文译文覆盖范围**：`en/index.md` +
+  `en/guide/*`；`modules/` 与 `reference/` 暂未翻译，en 侧导航指回中文页。
+- 英文首页矩阵表 `docs/en/parts/matrix-table.md` 是**生成物**（生成器同时吃
+  `data/modules.json` 的事实与 `data/i18n-en.json` 的英文措辞），手改会被 `--check` 拦下。
+- 首访按系统语言自动跳转（`theme/lang.ts` 的 `AUTO_LANG_SCRIPT` 内联在 head），
+  显式选择记忆在 `localStorage['vp-lang-pref']`（LangSwitch 写入）。
+  **改语言切换规则时两处同步改**：`lang.ts` 的 TS 函数与同文件里的内联脚本字符串。
+- 英文页站内链接：指向已翻译页面加 `/en/` 前缀，指向未翻译页面（`/modules/*`、
+  `/reference/*`）保持中文路径。
 
 ## 仓特有纪律
 

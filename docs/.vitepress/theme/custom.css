@@ -67,9 +67,12 @@
   --k-shadow-card: rgb(0 0 0 / 40%);
 }
 
-/* 隐藏 VitePress 自带的两态开关 —— 三态入口由 theme/index.ts 挂在
- * nav-bar-content-after 槽位上。两个入口并存会让读者以为「刚切过又变回去了」。 */
-.VPNavBarAppearance {
+/* 隐藏 VitePress 自带的两态开关与翻译下拉 —— 三态配色入口、中/EN 语言切换
+ * 由 theme/index.ts 挂在 nav-bar-content-after 槽位上。自带的翻译下拉不记忆
+ * 用户的显式语言选择，会跟「按系统语言自动跳转」互相打架。 */
+.VPNavBarAppearance,
+.VPNavBarTranslations,
+.VPNavScreenTranslations {
   display: none !important;
 }
 

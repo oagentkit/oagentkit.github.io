@@ -4,8 +4,7 @@ import { h } from 'vue'
 
 import DependencyGraph from './components/DependencyGraph.vue'
 import LangSwitch from './components/LangSwitch.vue'
-import OekitCard from './components/OekitCard.vue' 
-import LangSwitch from './components/LangSwitch.vue'
+import OekitCard from './components/OekitCard.vue'
 import ThemeModeSwitch from './components/ThemeModeSwitch.vue'
 import './custom.css'
 
