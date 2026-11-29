@@ -1,5 +1,8 @@
 import { defineConfig } from 'vitepress'
 
+// 系统语言自动选中文/英文（SSR 前内联注入，防闪一下再跳）—— 规则单源 theme/lang.ts。
+import { AUTO_LANG_SCRIPT } from './theme/lang'
+
 // 14 个模块页的侧边栏由 scripts/gen_module_pages.py 依据 modules.json 生成，
 // 矩阵变更后跑 `npm run gen:modules` 即可重建，避免两处手工维护漂移。
 import modulesNav from './modules-nav.json'
@@ -32,6 +35,8 @@ export default defineConfig({
   srcExclude: ['parts/**'],
 
   head: [
+    // 自动选语言：整页加载即跳转，写在 head 里 SSR HTML 出现前生效（防闪跳）。
+    ['script', { innerHTML: AUTO_LANG_SCRIPT }],
     ['link', { rel: 'alternate', type: 'text/plain', href: '/llms.txt', title: 'llms.txt' }],
     ['meta', { property: 'og:type', content: 'website' }],
     ['meta', { property: 'og:title', content: 'oagentkit — Open Agent Kit' }],

@@ -3,7 +3,9 @@ import DefaultTheme from 'vitepress/theme'
 import { h } from 'vue'
 
 import DependencyGraph from './components/DependencyGraph.vue'
-import OekitCard from './components/OekitCard.vue'
+import LangSwitch from './components/LangSwitch.vue'
+import OekitCard from './components/OekitCard.vue' 
+import LangSwitch from './components/LangSwitch.vue'
 import ThemeModeSwitch from './components/ThemeModeSwitch.vue'
 import './custom.css'
 
@@ -31,7 +33,8 @@ export default {
   Layout: () =>
     h(DefaultTheme.Layout, null, {
       'sidebar-nav-after': () => h(OekitCard),
-      'nav-bar-content-after': () => h(ThemeModeSwitch)
+      // 语言切换与配色开关同槽：都是「读/改当前阅读状态」的全局开关。
+      'nav-bar-content-after': () => [h(ThemeModeSwitch), h(LangSwitch)]
     }),
 
   enhanceApp({ app }) {

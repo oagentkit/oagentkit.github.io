@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """
-由 data/modules.json 生成 oagentkit 文档站的模块页、侧边栏与首页矩阵表。
+由 data/modules.json 生成 oagentkit 文档站的模块页、侧边栏与首页矩阵表
+（含英文镜像表 docs/en/parts/matrix-table.md，英文措辞来自 data/i18n-en.json）。
 
 单一数据源：data/modules.json（从 matrix-tools 仓同步而来，schema 同源）。
 仓间依赖直接读 modules.json 的 dependsOn 字段（缺字段 = 零依赖），
@@ -18,11 +19,13 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA = ROOT / "data" / "modules.json"
+I18N_EN = ROOT / "data" / "i18n-en.json"
 DOCS = ROOT / "docs"
 NAV_OUT = DOCS / ".vitepress" / "modules-nav.json"
 GRAPH_OUT = DOCS / ".vitepress" / "graph-data.json"
 MODULES_OUT = DOCS / "modules"
 PARTS_OUT = DOCS / "parts"
+EN_PARTS_OUT = DOCS / "en" / "parts"
 
 REFERENCE_OUT = DOCS / "reference"
 VERSIONS = DOCS / "public" / "versions.json"
@@ -46,6 +49,20 @@ TIER_DESC = {
     4: "依赖 guardx/toolgate 等 tier 0~2，编排判据单源（ADR-0010）",
     5: "依赖 goagent-kernel + agent，只接线不另写判据",
 }
+
+
+def load_i18n_en():
+    """英文措辞（data/i18n-en.json）。缺文件/缺键时回退中文，模块事实不因此分裂。"""
+    if not I18N_EN.exists():
+        return {}
+    return json.loads(I18N_EN.read_text(encoding="utf-8"))
+
+
+def load_i18n_en():
+    """英文措辞（data/i18n-en.json）。缺文件/缺键时回退中文，模块事实不因此分裂。"""
+    if not I18N_EN.exists():
+        return {}
+    return json.loads(I18N_EN.read_text(encoding="utf-8"))
 
 # 仓间依赖（intra-matrix）读 modules.json 的 dependsOn 字段，不再在本文件维护。
 #
@@ -131,18 +148,36 @@ def mod_link(repo, text=None):
     return f"[`{repo}`](/modules/{repo}.html){text or ''}"
 
 
-def render_matrix_table(mods):
+def render_matrix_table(mods, lang="zh", i18n=None):
+    """首页矩阵表。lang='en' 时输出英文表头与英文说明（措辞来自 data/i18n-en.json）。
+
+    模块链接统一指向 /modules/<repo>.html（中文模块页）——模块页暂未翻译，
+    英文表链到中文事实页比链到 404 诚实；切换器留在导航栏可回英文。
+    """
+    i18n = i18n or {}
+    if lang == "en":
+        h = i18n.get("matrixHeaders") or {}
+        head = (
+            f"| {h.get('module', 'Module')} | {h.get('tier', 'Tier')} "
+            f"| {h.get('description', 'Description')} | {h.get('deps', 'In-repo deps')} |"
+        )
+        desc_map = i18n.get("ghDescription") or {}
+    else:
+        head = "| 模块 | 层 | 说明 | 仓内依赖 |"
+        desc_map = {}
     rows = [
-        "| 模块 | 层 | 说明 | 仓内依赖 |",
+        head,
         "| --- | --- | --- | --- |",
     ]
     for m in mods:
         deps = deps_of(m)
-        deps_cell = "、".join(f"`{d}`" for d in deps) if deps else "—"
+        sep = ", " if lang == "en" else "、"
+        deps_cell = sep.join(f"`{d}`" for d in deps) if deps else "—"
+        desc = desc_map.get(m["repo"]) or m["ghDescription"]
         rows.append(
             f"| [`{m['repo']}`](/modules/{m['repo']}.html) "
             f"| <span class=\"matrix-tier\">tier {m['tier']}</span> "
-            f"| {m['ghDescription']} "
+            f"| {desc} "
             f"| <span class=\"matrix-tier\">{deps_cell}</span> |"
         )
     return "\n".join(rows) + "\n"
@@ -416,7 +451,7 @@ def render_modules_index(data, mods):
     return "\n".join(lines)
 
 
-def render_graph_data(data, mods, rev):
+def render_graph_data(data, mods, rev, i18n=None):
     """依赖关系图的数据源。
 
     与页面共用 modules.json 的 dependsOn，所以图和矩阵表永远一致 —— 手改其中一处，
@@ -424,7 +459,13 @@ def render_graph_data(data, mods, rev):
 
     tier 3 在顶部、tier 0 在底部：箭头由依赖方向（依赖方 → 被依赖方）向下指，
     读起来就是「上层坐在下层之上」，与「自底向上」的口径一致。
+
+    labelEn / descEn 是英文措辞（data/i18n-en.json），DependencyGraph 按 locale 取用。
     """
+    i18n = i18n or {}
+    tier_labels_en = i18n.get("tierLabels") or {}
+    tier_descs_en = i18n.get("tierDescs") or {}
+    desc_en = i18n.get("desc") or {}
     nodes = []
     for m in mods:
         nodes.append(
@@ -432,6 +473,7 @@ def render_graph_data(data, mods, rev):
                 "repo": m["repo"],
                 "tier": m["tier"],
                 "desc": m["desc"],
+                "descEn": desc_en.get(m["repo"]) or m["desc"],
                 "packages": len(m["packages"]),
                 # eino 是本矩阵的「框架层」，标出来以便一眼看出耦合面
                 "eino": any("cloudwego/eino" in d for d in (m.get("heavyDeps") or [])),
@@ -448,7 +490,13 @@ def render_graph_data(data, mods, rev):
         json.dumps(
             {
                 "tiers": [
-                    {"tier": t, "label": TIER_LABEL[t], "desc": TIER_DESC[t]}
+                    {
+                        "tier": t,
+                        "label": TIER_LABEL[t],
+                        "desc": TIER_DESC[t],
+                        "labelEn": tier_labels_en.get(str(t)) or TIER_LABEL[t],
+                        "descEn": tier_descs_en.get(str(t)) or TIER_DESC[t],
+                    }
                     for t in (3, 2, 1, 0)  # 渲染顺序：tier 3 在顶
                 ],
                 "nodes": nodes,
@@ -806,6 +854,7 @@ def main():
     args = ap.parse_args()
 
     data, mods = load()
+    i18n_en = load_i18n_en()
     rev = reverse_deps(mods)
     import_root = data["importRoot"].format(org=data["defaultOrg"])
     versions = load_versions()
@@ -823,13 +872,19 @@ def main():
         )
     expected[MODULES_OUT / "index.md"] = render_modules_index(data, mods)
     expected[PARTS_OUT / "matrix-table.md"] = render_matrix_table(mods)
+    expected[EN_PARTS_OUT / "matrix-table.md"] = render_matrix_table(
+        mods, lang="en", i18n=i18n_en
+    )
+    expected[EN_PARTS_OUT / "matrix-table.md"] = render_matrix_table(
+        mods, lang="en", i18n=i18n_en
+    )
     expected[NAV_OUT] = (
         json.dumps(
             [{"repo": m["repo"], "tier": m["tier"]} for m in mods], indent=2, ensure_ascii=False
         )
         + "\n"
     )
-    expected[GRAPH_OUT] = render_graph_data(data, mods, rev)
+    expected[GRAPH_OUT] = render_graph_data(data, mods, rev, i18n=i18n_en)
     expected[REFERENCE_OUT / "packages.md"] = render_packages_facts(data, mods, versions)
     expected[REFERENCE_OUT / "pitfalls.md"] = render_pitfalls(data, mods, versions)
 
