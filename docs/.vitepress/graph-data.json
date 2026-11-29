@@ -1,24 +1,46 @@
 {
   "tiers": [
     {
+      "tier": 5,
+      "label": "tier 5 · 装配层",
+      "desc": "依赖 goagent-kernel + agent，只接线不另写判据",
+      "labelEn": "tier 5 · Assembly",
+      "descEn": "depends on goagent-kernel + agent; wiring only, no criteria of its own"
+    },
+    {
+      "tier": 4,
+      "label": "tier 4 · 编排判据层",
+      "desc": "依赖 guardx/toolgate 等 tier 0~2，编排判据单源（ADR-0010）",
+      "labelEn": "tier 4 · Orchestration Criteria",
+      "descEn": "depends on guardx/toolgate etc. (tier 0~2); single source for orchestration criteria (ADR-0010)"
+    },
+    {
       "tier": 3,
       "label": "tier 3 · 编排层",
-      "desc": "依赖 llm 等 tier 2 门面"
+      "desc": "依赖 llm 等 tier 2 门面",
+      "labelEn": "tier 3 · Orchestration",
+      "descEn": "depends on tier 2 facades such as llm"
     },
     {
       "tier": 2,
       "label": "tier 2 · 集成层",
-      "desc": "依赖 tier 0/1 + 重第三方地板"
+      "desc": "依赖 tier 0/1 + 重第三方地板",
+      "labelEn": "tier 2 · Integration",
+      "descEn": "depends on tier 0/1 + heavy third-party floors"
     },
     {
       "tier": 1,
       "label": "tier 1 · 能力层",
-      "desc": "依赖 tier 0"
+      "desc": "依赖 tier 0",
+      "labelEn": "tier 1 · Capability",
+      "descEn": "depends on tier 0"
     },
     {
       "tier": 0,
       "label": "tier 0 · 基础层",
-      "desc": "零仓内依赖或仅依赖同仓包"
+      "desc": "零仓内依赖或仅依赖同仓包",
+      "labelEn": "tier 0 · Foundation",
+      "descEn": "zero in-repo deps or same-repo packages only"
     }
   ],
   "nodes": [
@@ -26,6 +48,7 @@
       "repo": "guardx",
       "tier": 0,
       "desc": "脱敏/出口围栏/权限判定/沙箱档位/跨进程协议",
+      "descEn": "redaction / egress guardrails / permission decisions / sandbox tiers / cross-process protocol",
       "packages": 13,
       "eino": false,
       "href": "/modules/guardx.html"
@@ -34,6 +57,7 @@
       "repo": "runtime",
       "tier": 0,
       "desc": "agent 进程运行时——流式节控/泛型事件总线/子进程环境/热插拔/钩子",
+      "descEn": "agent process runtime — stream pacing / generic event bus / subprocess env / hot-swap / hooks",
       "packages": 7,
       "eino": false,
       "href": "/modules/runtime.html"
@@ -42,6 +66,7 @@
       "repo": "textx",
       "tier": 0,
       "desc": "文本/差异/会话/报告纯函数集",
+      "descEn": "text / diff / session / report pure-function set",
       "packages": 10,
       "eino": false,
       "href": "/modules/textx.html"
@@ -50,6 +75,7 @@
       "repo": "toolname",
       "tier": 0,
       "desc": "工具名 → 程序内标识符的单一真相（规范名判定 + 规整）",
+      "descEn": "tool name → in-program identifier, single source of truth (canonical-name check + normalization)",
       "packages": 1,
       "eino": false,
       "href": "/modules/toolname.html"
@@ -58,6 +84,7 @@
       "repo": "promptx",
       "tier": 1,
       "desc": "system prompt 分段组装/运行中转向/文件读后写一致性",
+      "descEn": "segmented system-prompt assembly / mid-run steering / read-before-write consistency",
       "packages": 6,
       "eino": false,
       "href": "/modules/promptx.html"
@@ -66,6 +93,7 @@
       "repo": "llm",
       "tier": 2,
       "desc": "模型客户端/降级链/预算/成本/阶段路由/调用观测",
+      "descEn": "model client / fallback chain / budgets / cost / staged routing / call observability",
       "packages": 7,
       "eino": true,
       "href": "/modules/llm.html"
@@ -74,6 +102,7 @@
       "repo": "mcpkit",
       "tier": 2,
       "desc": "MCP 客户端/工具池/建连单飞",
+      "descEn": "MCP client / tool pool / connection single-flight",
       "packages": 3,
       "eino": true,
       "href": "/modules/mcpkit.html"
@@ -82,6 +111,7 @@
       "repo": "obs",
       "tier": 2,
       "desc": "敏感操作的结构化审计留痕",
+      "descEn": "structured audit trails for sensitive operations",
       "packages": 1,
       "eino": false,
       "href": "/modules/obs.html"
@@ -90,6 +120,7 @@
       "repo": "queue",
       "tier": 2,
       "desc": "DB 即队列 + Postgres 选主 Lease",
+      "descEn": "DB-as-queue + Postgres leader-election lease",
       "packages": 5,
       "eino": false,
       "href": "/modules/queue.html"
@@ -98,6 +129,7 @@
       "repo": "rag",
       "tier": 2,
       "desc": "知识检索与本体层——向量化/混合召回/重排 + 实体关系本体契约",
+      "descEn": "knowledge retrieval & ontology — vectorize / hybrid recall / rerank + entity-relation ontology contracts",
       "packages": 6,
       "eino": true,
       "href": "/modules/rag.html"
@@ -106,6 +138,7 @@
       "repo": "skillkit",
       "tier": 2,
       "desc": "SKILL.md 渐进披露 + 领域包契约 + 装配血缘",
+      "descEn": "SKILL.md progressive disclosure + domain package contracts + assembly lineage",
       "packages": 3,
       "eino": true,
       "href": "/modules/skillkit.html"
@@ -114,6 +147,7 @@
       "repo": "toolgate",
       "tier": 2,
       "desc": "工具优先级/并发调度/操作审计门/不可绕过的调用链",
+      "descEn": "tool priority / concurrent scheduling / audit gate / non-bypassable call chain",
       "packages": 3,
       "eino": true,
       "href": "/modules/toolgate.html"
@@ -122,6 +156,7 @@
       "repo": "tools",
       "tier": 2,
       "desc": "CLI 编码 agent 统一调用/公开检索/git 沙箱/SAST 扫描/Shell 静态裁决",
+      "descEn": "unified CLI coding-agent invocation / public retrieval / git sandbox / SAST scan / shell static adjudication",
       "packages": 7,
       "eino": true,
       "href": "/modules/tools.html"
@@ -130,6 +165,7 @@
       "repo": "agent",
       "tier": 3,
       "desc": "ReAct 运行样板/反思循环/意图路由/多专家黑板/派发守卫/澄清",
+      "descEn": "ReAct run templates / reflection loops / intent routing / multi-expert blackboard / dispatch guards / clarification",
       "packages": 8,
       "eino": true,
       "href": "/modules/agent.html"
@@ -138,6 +174,7 @@
       "repo": "goagent-kernel",
       "tier": 4,
       "desc": "多智能体编排判据层——状态机/副作用闸/续跑/介入/事件面的确定性机制",
+      "descEn": "multi-agent orchestration criteria layer — deterministic mechanisms: state machine / side-effect gate / resume / intervention / event surface",
       "packages": 46,
       "eino": false,
       "href": "/modules/goagent-kernel.html"
@@ -146,6 +183,7 @@
       "repo": "goagent-runtime",
       "tier": 5,
       "desc": "Agent 运行时装配层——把 goagent-kernel 判据装配成业务可直接用的 runtime",
+      "descEn": "agent runtime assembly layer — assembles goagent-kernel criteria into a directly usable runtime",
       "packages": 17,
       "eino": false,
       "href": "/modules/goagent-runtime.html"

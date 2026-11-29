@@ -497,7 +497,7 @@ def render_graph_data(data, mods, rev, i18n=None):
                         "labelEn": tier_labels_en.get(str(t)) or TIER_LABEL[t],
                         "descEn": tier_descs_en.get(str(t)) or TIER_DESC[t],
                     }
-                    for t in (3, 2, 1, 0)  # 渲染顺序：tier 3 在顶
+                    for t in sorted({m["tier"] for m in mods}, reverse=True)  # 降序：tier 越大越靠顶（上层坐在下层之上）
                 ],
                 "nodes": nodes,
                 "edges": edges,
