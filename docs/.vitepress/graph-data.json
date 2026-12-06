@@ -175,7 +175,7 @@
       "tier": 4,
       "desc": "多智能体编排判据层——状态机/副作用闸/续跑/介入/事件面的确定性机制",
       "descEn": "multi-agent orchestration criteria layer — deterministic mechanisms: state machine / side-effect gate / resume / intervention / event surface",
-      "packages": 45,
+      "packages": 46,
       "eino": false,
       "href": "/modules/goagent-kernel.html"
     },

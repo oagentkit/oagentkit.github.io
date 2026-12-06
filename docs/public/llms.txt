@@ -17,7 +17,7 @@ oagentkit 是一套**独立矩阵**，与 [oekit](https://oekit.github.io/llms.t
 ## 版本矩阵（机器可读）
 
 - https://oagentkit.github.io/versions.json（由 matrix-tools `scripts/gen_versions.py` 生成）
-- 矩阵数据源：[matrix-tools/modules.json](https://github.com/oagentkit/matrix-tools)（16 模块 / 143 包）
+- 矩阵数据源：[matrix-tools/modules.json](https://github.com/oagentkit/matrix-tools)（16 模块 / 144 包）
 
 ## 破坏性变更
 
@@ -183,7 +183,7 @@ oagentkit 是一套**独立矩阵**，与 [oekit](https://oekit.github.io/llms.t
 ### 编排判据层 · 依赖 guardx/toolgate 等 tier0~2，判据单源（ADR-0010）
 
 - [goagent-kernel](https://github.com/yi-nology/goagent-kernel): 多智能体编排通用内核：编排是代码，LLM 只做单环节——确定性编排的机制面（报告协议/状态机/事件总线/副作用闸/续跑契约/介入面），不认识任何领域概念
-  - 包：`archcheck`、`backend`、`checkpoint`、`commitgate`、`contract`、`controlplane`、`coord`、`cost`、`deadline`、`delegate`、`delta`、`dispatch`、`drain`、`egress`、`eval`、`eventbus`、`finalize`、`gatecheck`、`guardset`、`handoff`、`hookengine`、`invocation`、`invocationtest`、`metrics`、`ownership`、`preset`、`protocol`、`ptc`、`raceprobe`、`reconcile`、`retryplan`、`scheduling`、`sideeffect`、`sidetest`、`skilldisclose`、`statemachine`、`steer`、`taskboard`、`boardtest`、`tenant`、`tooldisclose`、`trajectory`、`watchdog`、`worker`、`worktree`
+  - 包：`archcheck`、`backend`、`checkpoint`、`commitgate`、`contract`、`controlplane`、`coord`、`cost`、`deadline`、`delegate`、`delegatetest`、`delta`、`dispatch`、`drain`、`egress`、`eval`、`eventbus`、`finalize`、`gatecheck`、`guardset`、`handoff`、`hookengine`、`invocation`、`invocationtest`、`metrics`、`ownership`、`preset`、`protocol`、`ptc`、`raceprobe`、`reconcile`、`retryplan`、`scheduling`、`sideeffect`、`sidetest`、`skilldisclose`、`statemachine`、`steer`、`taskboard`、`boardtest`、`tenant`、`tooldisclose`、`trajectory`、`watchdog`、`worker`、`worktree`
   - 依赖：[guardx](https://github.com/oagentkit/guardx)、[runtime](https://github.com/oagentkit/runtime)、[toolgate](https://github.com/oagentkit/toolgate)、[toolname](https://github.com/oagentkit/toolname)
   - 安装：`go get github.com/yi-nology/goagent-kernel@latest`
 
