@@ -11,7 +11,7 @@ Agent 运行时装配层：把 goagent-kernel 的确定性机制装配成业务�
 | 仓内依赖 | `agent`、`goagent-kernel`、`guardx` |
 | 被依赖 | —（矩阵叶子） |
 | 第三方地板 | `github.com/jackc/pgx/v5`、`modernc.org/sqlite` |
-| 包数 | 18 |
+| 包数 | 19 |
 
 ## 安装
 
@@ -43,6 +43,7 @@ go get github.com/yi-nology/goagent-runtime@latest
 | `trace` |  |
 | `agentiface` |  |
 | `preset` | 五形态标准装配（真装配非转发，ADR-004 落地面）：Simple/ReAct/Workflow/Multi/Long-running 各自默认口径——装配→会话→Run→Close 一体 |
+| `externalharness` | 外部 Coding Harness（Codex / Claude Code / OpenCode / 通用 CLI）执行装配面：把宿主 Adapter 接到 kernel delegate.Executor 契约上（Experimental） |
 
 ## 本仓硬规则
 
