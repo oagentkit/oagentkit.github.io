@@ -11,7 +11,7 @@
 | 仓内依赖 | `guardx`、`runtime`、`toolgate`、`toolname` |
 | 被依赖 | `goagent-runtime` |
 | 第三方地板 | `github.com/dop251/goja`、`github.com/santhosh-tekuri/jsonschema/v6`、`golang.org/x/tools`、`gopkg.in/yaml.v3` |
-| 包数 | 46 |
+| 包数 | 45 |
 
 ## 安装
 
@@ -70,7 +70,6 @@ go get github.com/yi-nology/goagent-kernel@latest
 | `watchdog` | 被动配对不变量监视（只告警不裁决） |
 | `worker` | 任务驱动循环：注册→心跳→领取→续期→恢复→退出 |
 | `worktree` | 工作区冲突判据（声明面） |
-| `worker/faultmatrix` | 故障注入矩阵本体（NetworkPolicy/PG HA 等真环境判据；CI 提供环境后由宿主测试入口执行） |
 
 ## 本仓硬规则
 
