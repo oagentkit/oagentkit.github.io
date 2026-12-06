@@ -11,7 +11,7 @@
 | 仓内依赖 | `guardx`、`runtime`、`toolgate`、`toolname` |
 | 被依赖 | `goagent-runtime` |
 | 第三方地板 | `github.com/dop251/goja`、`github.com/santhosh-tekuri/jsonschema/v6`、`golang.org/x/tools`、`gopkg.in/yaml.v3` |
-| 包数 | 46 |
+| 包数 | 51 |
 
 ## 安装
 
@@ -26,6 +26,8 @@ go get github.com/yi-nology/goagent-kernel@latest
 | 包 | 说明 |
 | --- | --- |
 | `archcheck` | 架构门禁执行体（可被宿主复用：policy 声明面→逐条判定） |
+| `artifact` | 产物完整性契约面（K-04）：Digest/Ref 不可变引用、WorkspaceRevision、Manifest 清单、Lineage 血缘、RegisteredEvent 形状——只给契约与判据，不存内容 |
+| `artifact/artifacttest` | artifact 解析器的共享契约套件：读出内容须与引用摘要相符、未知引用 fail-closed（显式接入＝声明满足契约） |
 | `backend` | 任务式执行后端契约（EgressEnforcer/Capable/Spec） |
 | `checkpoint` | 编排续跑契约：进度快照 + CAS + 「续跑而非重放」恢复判定 |
 | `commitgate` | 环节终态独占提交闸（凭令牌放闸/释放） |
@@ -57,10 +59,13 @@ go get github.com/yi-nology/goagent-kernel@latest
 | `raceprobe` | race 门禁失败形态判定（纯函数层） |
 | `reconcile` | 启动对账/归因收敛 |
 | `retryplan` | 重试处置决策：幂等键重放 vs 原样重发的编排级合成（判据=上游 toolfail） |
+| `runner` | 执行体能力声明与确定性匹配契约（K-05）：Descriptor/Requirements/Match——缺能力/隔离不足/配额不足/亲和冲突四类原因全可判 |
+| `runner/runnertest` | runner 选择器的共享契约套件：四类拒绝可判、亲和命中、无候选可判、同输入选择确定 |
 | `scheduling` | Agent 调度判据面：优先级/加权公平/配额/背压（纯函数，不做队列不做执行） |
 | `sideeffect` | 副作用「至多一次」跨进程契约：幂等键 + 租约 + 栅栏令牌 + 结果未知态 |
 | `sidetest` | sideeffect.Store 共享契约测试套件（宿主存储实现跑同一套断言） |
 | `skilldisclose` | 技能披露三信号确定性挑选（与 skillkit/skill 邻接） |
+| `sop` | 版本化 SOP 执行契约（非执行引擎）：定义/版本/运行/步骤尝试四层身份 + 五类节点 + 确定性计划 + 失败策略 |
 | `statemachine` | 环节状态机：条件迁移的纯函数件 |
 | `steer` | 运行中接管五件套 |
 | `taskboard` | 多 agent 任务板：DAG 依赖 + 认领租约 + 接管代次（boardtest 契约套件随行） |
