@@ -9,7 +9,7 @@
 | 项 | 值 |
 | --- | --- |
 | 模块 | 16 |
-| 包 | 145 |
+| 包 | 158 |
 | 层 | 6（tier 0 – tier 5） |
 | 组织 | `oagentkit` |
 | 源 | `oagentkit/matrix-tools`（模块与版本两份产物分别生成后对账） |
@@ -32,8 +32,8 @@
 | [`toolgate`](/modules/toolgate.html) | <span class="matrix-tier">tier 2</span> | 3 | `v0.17.6` | <span class="matrix-tier">`guardx`、`mcpkit`</span> | <span class="matrix-tier">`github.com/cloudwego/eino`、`gopkg.in/yaml.v3`</span> |
 | [`tools`](/modules/tools.html) | <span class="matrix-tier">tier 2</span> | 7 | `v0.17.1` | <span class="matrix-tier">`textx`、`guardx`</span> | <span class="matrix-tier">`github.com/cloudwego/eino`、`mvdan.cc/sh/v3`</span> |
 | [`agent`](/modules/agent.html) | <span class="matrix-tier">tier 3</span> | 8 | `v0.17.1` | <span class="matrix-tier">`llm`、`textx`</span> | <span class="matrix-tier">`github.com/cloudwego/eino`、`github.com/cloudwego/eino-ext/components/model/openai`、`gopkg.in/yaml.v3`</span> |
-| [`goagent-kernel`](/modules/goagent-kernel.html) | <span class="matrix-tier">tier 4</span> | 46 | `v0.81.1` | <span class="matrix-tier">`guardx`、`runtime`、`toolgate`、`toolname`</span> | <span class="matrix-tier">`github.com/dop251/goja`、`github.com/santhosh-tekuri/jsonschema/v6`、`golang.org/x/tools`、`gopkg.in/yaml.v3`</span> |
-| [`goagent-runtime`](/modules/goagent-runtime.html) | <span class="matrix-tier">tier 5</span> | 19 | `v0.11.0` | <span class="matrix-tier">`agent`、`goagent-kernel`、`guardx`</span> | <span class="matrix-tier">`github.com/jackc/pgx/v5`、`modernc.org/sqlite`</span> |
+| [`goagent-kernel`](/modules/goagent-kernel.html) | <span class="matrix-tier">tier 4</span> | 51 | `v0.86.0` | <span class="matrix-tier">`guardx`、`runtime`、`toolgate`、`toolname`</span> | <span class="matrix-tier">`github.com/dop251/goja`、`github.com/santhosh-tekuri/jsonschema/v6`、`golang.org/x/tools`、`gopkg.in/yaml.v3`</span> |
+| [`goagent-runtime`](/modules/goagent-runtime.html) | <span class="matrix-tier">tier 5</span> | 27 | `v0.13.0` | <span class="matrix-tier">`agent`、`goagent-kernel`、`guardx`</span> | <span class="matrix-tier">`github.com/jackc/pgx/v5`、`modernc.org/sqlite`</span> |
 
 ## 全包清单
 
@@ -122,6 +122,8 @@
 | `agent` | `clarify` | `github.com/oagentkit/agent/clarify` | `agentkit/clarify` |
 | `agent` | `roundguard` | `github.com/oagentkit/agent/roundguard` | `—` |
 | `goagent-kernel` | `archcheck` | `github.com/yi-nology/goagent-kernel/archcheck` | `—` |
+| `goagent-kernel` | `artifact` | `github.com/yi-nology/goagent-kernel/artifact` | `—` |
+| `goagent-kernel` | `artifact/artifacttest` | `github.com/yi-nology/goagent-kernel/artifact/artifacttest` | `—` |
 | `goagent-kernel` | `backend` | `github.com/yi-nology/goagent-kernel/backend` | `—` |
 | `goagent-kernel` | `checkpoint` | `github.com/yi-nology/goagent-kernel/checkpoint` | `—` |
 | `goagent-kernel` | `commitgate` | `github.com/yi-nology/goagent-kernel/commitgate` | `—` |
@@ -153,10 +155,13 @@
 | `goagent-kernel` | `raceprobe` | `github.com/yi-nology/goagent-kernel/raceprobe` | `—` |
 | `goagent-kernel` | `reconcile` | `github.com/yi-nology/goagent-kernel/reconcile` | `—` |
 | `goagent-kernel` | `retryplan` | `github.com/yi-nology/goagent-kernel/retryplan` | `—` |
+| `goagent-kernel` | `runner` | `github.com/yi-nology/goagent-kernel/runner` | `—` |
+| `goagent-kernel` | `runner/runnertest` | `github.com/yi-nology/goagent-kernel/runner/runnertest` | `—` |
 | `goagent-kernel` | `scheduling` | `github.com/yi-nology/goagent-kernel/scheduling` | `—` |
 | `goagent-kernel` | `sideeffect` | `github.com/yi-nology/goagent-kernel/sideeffect` | `—` |
 | `goagent-kernel` | `sidetest` | `github.com/yi-nology/goagent-kernel/sidetest` | `—` |
 | `goagent-kernel` | `skilldisclose` | `github.com/yi-nology/goagent-kernel/skilldisclose` | `—` |
+| `goagent-kernel` | `sop` | `github.com/yi-nology/goagent-kernel/sop` | `—` |
 | `goagent-kernel` | `statemachine` | `github.com/yi-nology/goagent-kernel/statemachine` | `—` |
 | `goagent-kernel` | `steer` | `github.com/yi-nology/goagent-kernel/steer` | `—` |
 | `goagent-kernel` | `taskboard` | `github.com/yi-nology/goagent-kernel/taskboard` | `—` |
@@ -186,6 +191,14 @@
 | `goagent-runtime` | `agentiface` | `github.com/yi-nology/goagent-runtime/agentiface` | `—` |
 | `goagent-runtime` | `preset` | `github.com/yi-nology/goagent-runtime/preset` | `—` |
 | `goagent-runtime` | `externalharness` | `github.com/yi-nology/goagent-runtime/externalharness` | `—` |
+| `goagent-runtime` | `artifactstore` | `github.com/yi-nology/goagent-runtime/artifactstore` | `—` |
+| `goagent-runtime` | `artifactstore/artifactstoretest` | `github.com/yi-nology/goagent-runtime/artifactstore/artifactstoretest` | `—` |
+| `goagent-runtime` | `artifactstore/localfs` | `github.com/yi-nology/goagent-runtime/artifactstore/localfs` | `—` |
+| `goagent-runtime` | `artifactstore/s3` | `github.com/yi-nology/goagent-runtime/artifactstore/s3` | `—` |
+| `goagent-runtime` | `control` | `github.com/yi-nology/goagent-runtime/control` | `—` |
+| `goagent-runtime` | `profile` | `github.com/yi-nology/goagent-runtime/profile` | `—` |
+| `goagent-runtime` | `workflow` | `github.com/yi-nology/goagent-runtime/workflow` | `—` |
+| `goagent-runtime` | `workspace` | `github.com/yi-nology/goagent-runtime/workspace` | `—` |
 
 ## 装机
 

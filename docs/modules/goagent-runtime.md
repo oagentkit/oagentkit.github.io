@@ -11,7 +11,7 @@ Agent 运行时装配层：把 goagent-kernel 的确定性机制装配成业务�
 | 仓内依赖 | `agent`、`goagent-kernel`、`guardx` |
 | 被依赖 | —（矩阵叶子） |
 | 第三方地板 | `github.com/jackc/pgx/v5`、`modernc.org/sqlite` |
-| 包数 | 19 |
+| 包数 | 27 |
 
 ## 安装
 
@@ -44,6 +44,14 @@ go get github.com/yi-nology/goagent-runtime@latest
 | `agentiface` |  |
 | `preset` | 五形态标准装配（真装配非转发，ADR-004 落地面）：Simple/ReAct/Workflow/Multi/Long-running 各自默认口径——装配→会话→Run→Close 一体 |
 | `externalharness` | 外部 Coding Harness（Codex / Claude Code / OpenCode / 通用 CLI）执行装配面：把宿主 Adapter 接到 kernel delegate.Executor 契约上（Experimental） |
+| `artifactstore` | 产物存储 SPI（Runtime 装配层 R-04）：判据归 kernel artifact，落库形态由适配器选 |
+| `artifactstore/artifactstoretest` | artifactstore 存储适配器的共享契约套件：摘要相符 + 未知引用 fail-closed |
+| `artifactstore/localfs` | 产物存储 SPI 的本地文件系统适配器（参考实现） |
+| `artifactstore/s3` | 产物存储 SPI 的对象存储（S3）适配器——独立版本线的嵌套模块 |
+| `control` | 会话控制面装配：指令先落地、安全点消费、存储版本+运行代次双条件 CAS、指令 ID 幂等、进程重启后未消费指令可恢复 |
+| `profile` | Agent Execution Profile 契约与装配接口：一份版本化声明，Runtime/Cluster/Remote/SessionOptions 四种配置面共用 |
+| `workflow` | 定步流程执行器装配层：身份+生命周期+持久化+变量+组合；控制流复用 oekit/workflow（不实现第二套流程引擎） |
+| `workspace` | Workspace 生命周期装配：task/run/session/shared-readonly/isolated-writable 五类作用域挂到会话驻留面 |
 
 ## 本仓硬规则
 

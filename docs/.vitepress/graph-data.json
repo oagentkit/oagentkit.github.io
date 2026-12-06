@@ -175,7 +175,7 @@
       "tier": 4,
       "desc": "多智能体编排判据层——状态机/副作用闸/续跑/介入/事件面的确定性机制",
       "descEn": "multi-agent orchestration criteria layer — deterministic mechanisms: state machine / side-effect gate / resume / intervention / event surface",
-      "packages": 46,
+      "packages": 51,
       "eino": false,
       "href": "/modules/goagent-kernel.html"
     },
@@ -184,7 +184,7 @@
       "tier": 5,
       "desc": "Agent 运行时装配层——把 goagent-kernel 判据装配成业务可直接用的 runtime",
       "descEn": "agent runtime assembly layer — assembles goagent-kernel criteria into a directly usable runtime",
-      "packages": 19,
+      "packages": 27,
       "eino": false,
       "href": "/modules/goagent-runtime.html"
     }
