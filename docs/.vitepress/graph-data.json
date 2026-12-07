@@ -184,7 +184,7 @@
       "tier": 5,
       "desc": "Agent 运行时装配层——把 goagent-kernel 判据装配成业务可直接用的 runtime",
       "descEn": "agent runtime assembly layer — assembles goagent-kernel criteria into a directly usable runtime",
-      "packages": 27,
+      "packages": 28,
       "eino": false,
       "href": "/modules/goagent-runtime.html"
     }
