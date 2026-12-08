@@ -1,6 +1,6 @@
 # 模块总览
 
-oagentkit 是 **16 个独立发版的 Go 模块**，依赖严格自底向上，每仓独立 SemVer + 独立 CI。
+oagentkit 是 **14 个独立发版的 Go 模块**，依赖严格自底向上，每仓独立 SemVer + 独立 CI。
 
 > 每个仓库根目录都有 `AGENTS.md` —— 面向 AI Agent 的权威规范与硬规则。
 

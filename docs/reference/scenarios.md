@@ -57,13 +57,3 @@
 | Langfuse 观测 / 审计留痕 | `obs`（langfuse/audit） | eino、go-openai、openai、otel | 模型调用观测走 llm/obsx（已迁入 llm），obs 仓是客户端与审计 | — |
 | 文本/差异/代码索引/会话压缩/报告指纹 | `textx`（textutil/diffx/codeintel/compact/conversation/reportutil） | — | tier0 纯函数零依赖；compact 三轨 auto-compact 阈值不得写死在实现（有边界测试契约） | — |
 
-
-### 五形态样例入口（goagent-runtime）
-
-场景表各条「拼起来长什么样」的完整可跑样例（`go run` 即通，README ≤10 行，每形态标注所用 tier 与依赖仓）：
-
-- **Simple**（最简模型 + 工具闭环）：[`examples/simple`](https://github.com/yi-nology/goagent-runtime/tree/main/examples/simple)
-- **Workflow**（固定 Step 流程，样例级拼装；真定步执行器的正主是 [goagent-runtime#39](https://github.com/yi-nology/goagent-runtime/issues/39)）：[`examples/workflow`](https://github.com/yi-nology/goagent-runtime/tree/main/examples/workflow)
-- **ReAct**（自主工具循环）：[`examples/react`](https://github.com/yi-nology/goagent-runtime/tree/main/examples/react)
-- **Multi-Agent**（多专家协作，装配上游 `agent/router` + `blackboard`）：[`examples/multiagent`](https://github.com/yi-nology/goagent-runtime/tree/main/examples/multiagent)
-- **Long-running**（长任务中断恢复：Interrupt → Resume，副作用不重放）：[`examples/longrunning`](https://github.com/yi-nology/goagent-runtime/tree/main/examples/longrunning)

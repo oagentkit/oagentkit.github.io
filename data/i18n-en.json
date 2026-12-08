@@ -5,16 +5,14 @@
     "1": "tier 1 · Capability",
     "2": "tier 2 · Integration",
     "3": "tier 3 · Orchestration",
-    "4": "tier 4 · Orchestration Criteria",
-    "5": "tier 5 · Assembly"
+    "4": "tier 4 · Orchestration Criteria"
   },
   "tierDescs": {
     "0": "zero in-repo deps or same-repo packages only",
     "1": "depends on tier 0",
     "2": "depends on tier 0/1 + heavy third-party floors",
     "3": "depends on tier 2 facades such as llm",
-    "4": "depends on guardx/toolgate etc. (tier 0~2); single source for orchestration criteria (ADR-0010)",
-    "5": "depends on goagent-kernel + agent; wiring only, no criteria of its own"
+    "4": "depends on guardx/toolgate etc. (tier 0~2); single source for orchestration criteria (ADR-0010)"
   },
   "matrixHeaders": {
     "module": "Module",
@@ -36,9 +34,7 @@
     "llm": "Model client — multi-model fallback chain / task-level budgets / cost accounting / staged routing / LLM call observability",
     "toolgate": "Tool governance — three-tier priority constraints / annotation-driven concurrent scheduling / operation audit gate / non-bypassable tool-call chain at construction time",
     "tools": "External tool integration — unified invocation of CLI coding agents / public data retrieval / git worktree sandboxing / deterministic SAST scanning / static shell command adjudication",
-    "agent": "Agent orchestration — ReAct run templates / plan-first / reflection loops / intent routing / multi-expert blackboard / dispatch guards",
-    "goagent-kernel": "Multi-agent orchestration kernel: orchestration is code, the LLM only does single steps — the mechanism side of deterministic orchestration (report protocol / state machine / event bus / side-effect gate / resume contract / intervention surface); knows no domain concepts",
-    "goagent-runtime": "Agent runtime assembly layer: assembles goagent-kernel's deterministic mechanisms into a runtime business teams can use directly (Loop/Pipeline/storage/event wiring & default conventions)"
+    "agent": "Agent orchestration — ReAct run templates / plan-first / reflection loops / intent routing / multi-expert blackboard / dispatch guards"
   },
   "desc": {
     "textx": "text / diff / session / report pure-function set",
@@ -54,8 +50,6 @@
     "llm": "model client / fallback chain / budgets / cost / staged routing / call observability",
     "toolgate": "tool priority / concurrent scheduling / audit gate / non-bypassable call chain",
     "tools": "unified CLI coding-agent invocation / public retrieval / git sandbox / SAST scan / shell static adjudication",
-    "agent": "ReAct run templates / reflection loops / intent routing / multi-expert blackboard / dispatch guards / clarification",
-    "goagent-kernel": "multi-agent orchestration criteria layer — deterministic mechanisms: state machine / side-effect gate / resume / intervention / event surface",
-    "goagent-runtime": "agent runtime assembly layer — assembles goagent-kernel criteria into a directly usable runtime"
+    "agent": "ReAct run templates / reflection loops / intent routing / multi-expert blackboard / dispatch guards / clarification"
   }
 }

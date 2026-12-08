@@ -1,6 +1,6 @@
 # oagentkit
 
-> Open Agent Kit — Agent / LLM 编排工具链模块矩阵。16 个独立发版的 Go 模块：模型客户端、MCP 工具池、技能库、知识检索、Agent 编排、运行时基础设施。
+> Open Agent Kit — Agent / LLM 编排工具链模块矩阵。14 个独立发版的 Go 模块：模型客户端、MCP 工具池、技能库、知识检索、Agent 编排、运行时基础设施。
 
 oagentkit 是一套按**框架耦合分层**组织的 Go 模块矩阵。依赖严格自底向上，每仓独立 SemVer + 独立 CI。**每个仓库根目录都有 AGENTS.md**（面向 AI Agent 的规范与硬规则）。
 
@@ -17,11 +17,11 @@ oagentkit 是一套**独立矩阵**，与 [oekit](https://oekit.github.io/llms.t
 ## 版本矩阵（机器可读）
 
 - https://oagentkit.github.io/versions.json（由 matrix-tools `scripts/gen_versions.py` 生成）
-- 矩阵数据源：[matrix-tools/modules.json](https://github.com/oagentkit/matrix-tools)（16 模块 / 159 包）
+- 矩阵数据源：[matrix-tools/modules.json](https://github.com/oagentkit/matrix-tools)（14 模块 / 80 包）
 
 ## 破坏性变更
 
-登记在册的破坏性变更共 39 条（由各仓 CHANGELOG 自动抽取，机器可读同源见 versions.json 的 `breakingIndex` 字段）：
+登记在册的破坏性变更共 24 条（由各仓 CHANGELOG 自动抽取，机器可读同源见 versions.json 的 `breakingIndex` 字段）：
 
 - **textx v0.6.1** — 修复(agents)：审计日志归属改为 obs/audit（guardx/audit 已迁出）
   包在模块之间搬家：audit → guardx/obs
@@ -59,23 +59,6 @@ oagentkit 是一套**独立矩阵**，与 [oekit](https://oekit.github.io/llms.t
   包在模块之间搬家：bashguard → guardx/tools
 - **agent v0.8.0** — 重构(agent)!：import 跟随 llm 包上移，依赖地板升到 v0.9.0
   依赖 github.com/oagentkit/llm v0.9.0（该版起 import 路径为 github.com/oagentkit/llm，原 oagentkit/llm/llm 已移除）。
-- **goagent-kernel v0.80.0** — 重构(boundary)!：org 归属回迁——module path 变回 yi-nology（v0.80.0 破窗）
-- **goagent-kernel v0.77.0** — 重构(boundary)!：org 归属迁移 + 对话域七包上抛（v0.77.0）
-  包在模块之间搬家： → promptx/textx
-- **goagent-kernel v0.76.0** — 修复(taskboard)：Complete 的凭据面补上「租约未过期」——与 Renew 同一口径
-- **goagent-kernel v0.73.0** — 重构(boundary)：三包上抛上游——netguard/ticket → guardx，cmdpolicy → tools
-- **goagent-kernel v0.34.0** — 新增(sideeffect)!：持有者身份/对账占用/Unsafe 裁决分离/标记失败判据（#82 #83 #88 #89 #96）
-- **goagent-kernel v0.32.0** — 新增(ptc)!：安全默认装配——无判定环即拒，Unsafe 必须显式 + 门禁（#73）
-- **goagent-kernel v0.32.0** — 新增(sideeffect)!：Store 接口强制「未知结果」语义 + Fence 传入 Apply + 对账路径（#72）
-- **goagent-kernel v0.31.0** — 修复(security)!：go 指令 1.27.3 → 1.27.4——安全地板随 Go 2026-11-10 安全发布抬升
-- **goagent-kernel v0.28.0** — 重构(cmdpolicy)!：分词面收编上游 oekit/pkg/shellx，删掉手写分词器
-- **goagent-kernel v0.17.0** — 重构(pii)!：删除 Redact / RedactValue 面无关门面与死代码
-- **goagent-kernel v0.17.0** — 重构(netguard)!：删除 CheckURL / CheckChain 双 bool 包装
-- **goagent-kernel v0.17.0** — 重构(drain)!：收敛循环合并为一份 + 排水预算改为命名类型 DrainBudget
-- **goagent-kernel v0.14.0** — 
-  包在模块之间搬家：audit → guardx/obs, bashguard → guardx/tools
-- **goagent-kernel v0.13.0** — 修复(spill)!：会话标识与定位符的路径逃逸 —— 收口到 oekit/pkg/pathx.IsSafeFileName
-- **goagent-runtime v0.8.0** — 重构(boundary)!：org 归属回迁——module path 变回 yi-nology（v0.8.0）
 - **agentkit v1.9.0** — 重构：整仓退役——48 个兼容转发子包全删，终版 v1.9.0（BREAKING）
   包在模块之间搬家： → agent/agentkit/guardx/obs/promptx/queue/runtime/skillkit/textx/toolgate/tools
 - **agentkit v1.8.9** — 重构：obsx 的转发改指 llm（obsx 已迁仓）
@@ -110,8 +93,6 @@ oagentkit 是一套**独立矩阵**，与 [oekit](https://oekit.github.io/llms.t
 - `toolgate`（tier2）：`github.com/cloudwego/eino`、`gopkg.in/yaml.v3`、`github.com/kr/pretty`、`github.com/rogpeppe/go-internal`、`github.com/stretchr/testify`、`gopkg.in/check.v1`、`github.com/bahlo/generic-list-go`、`github.com/buger/jsonparser`、`github.com/bytedance/gopkg`、`github.com/bytedance/sonic`、`github.com/bytedance/sonic/loader`、`github.com/cloudwego/base64x`、`github.com/dustin/go-humanize`、`github.com/eino-contrib/jsonschema`、`github.com/google/uuid`、`github.com/goph/emperror`、`github.com/json-iterator/go`、`github.com/klauspost/cpuid/v2`、`github.com/mailru/easyjson`、`github.com/modern-go/concurrent`、`github.com/modern-go/reflect2`、`github.com/nikolalohinski/gonja`、`github.com/pelletier/go-toml/v2`、`github.com/pkg/errors`、`github.com/sirupsen/logrus`、`github.com/slongfield/pyfmt`、`github.com/twitchyliquid64/golang-asm`、`github.com/wk8/go-ordered-map/v2`、`github.com/yargevad/filepathx`、`golang.org/x/arch`、`golang.org/x/exp`、`golang.org/x/sys`
 - `tools`（tier2）：`github.com/cloudwego/eino`、`github.com/oekit/logx`、`github.com/mattn/go-isatty`、`github.com/bahlo/generic-list-go`、`github.com/buger/jsonparser`、`github.com/bytedance/gopkg`、`github.com/bytedance/sonic`、`github.com/bytedance/sonic/loader`、`github.com/cloudwego/base64x`、`github.com/dustin/go-humanize`、`github.com/eino-contrib/jsonschema`、`github.com/google/uuid`、`github.com/goph/emperror`、`github.com/json-iterator/go`、`github.com/klauspost/cpuid/v2`、`github.com/mailru/easyjson`、`github.com/modern-go/concurrent`、`github.com/modern-go/reflect2`、`github.com/nikolalohinski/gonja`、`github.com/pelletier/go-toml/v2`、`github.com/pkg/errors`、`github.com/sirupsen/logrus`、`github.com/slongfield/pyfmt`、`github.com/twitchyliquid64/golang-asm`、`github.com/wk8/go-ordered-map/v2`、`github.com/yargevad/filepathx`、`golang.org/x/arch`、`golang.org/x/exp`、`golang.org/x/sys`、`gopkg.in/yaml.v3`、`mvdan.cc/sh/v3`
 - `agent`（tier3）：`github.com/cloudwego/eino`、`github.com/cloudwego/eino-ext/components/model/openai`、`gopkg.in/yaml.v3`、`github.com/bahlo/generic-list-go`、`github.com/buger/jsonparser`、`github.com/bytedance/gopkg`、`github.com/bytedance/sonic`、`github.com/bytedance/sonic/loader`、`github.com/cespare/xxhash/v2`、`github.com/cloudwego/base64x`、`github.com/cloudwego/eino-ext/libs/acl/openai`、`github.com/dustin/go-humanize`、`github.com/eino-contrib/jsonschema`、`github.com/evanphx/json-patch`、`github.com/go-logr/logr`、`github.com/go-logr/stdr`、`github.com/google/uuid`、`github.com/goph/emperror`、`github.com/json-iterator/go`、`github.com/klauspost/cpuid/v2`、`github.com/kr/text`、`github.com/mailru/easyjson`、`github.com/mattn/go-colorable`、`github.com/meguminnnnnnnnn/go-openai`、`github.com/modern-go/concurrent`、`github.com/modern-go/reflect2`、`github.com/nikolalohinski/gonja`、`github.com/oekit/logx`、`github.com/pelletier/go-toml/v2`、`github.com/pkg/errors`、`github.com/sirupsen/logrus`、`github.com/slongfield/pyfmt`、`github.com/twitchyliquid64/golang-asm`、`github.com/wk8/go-ordered-map/v2`、`github.com/yargevad/filepathx`、`go.opentelemetry.io/auto/sdk`、`go.opentelemetry.io/otel`、`go.opentelemetry.io/otel/log`、`go.opentelemetry.io/otel/metric`、`go.opentelemetry.io/otel/trace`、`golang.org/x/arch`、`golang.org/x/exp`、`golang.org/x/sys`
-- `goagent-kernel`（tier4）：`github.com/dop251/goja`、`github.com/oekit/logx`、`github.com/santhosh-tekuri/jsonschema/v6`、`golang.org/x/tools`、`gopkg.in/yaml.v3`、`github.com/bahlo/generic-list-go`、`github.com/buger/jsonparser`、`github.com/bytedance/gopkg`、`github.com/bytedance/sonic`、`github.com/bytedance/sonic/loader`、`github.com/cloudwego/base64x`、`github.com/cloudwego/eino`、`github.com/davecgh/go-spew`、`github.com/dlclark/regexp2/v2`、`github.com/dustin/go-humanize`、`github.com/eino-contrib/jsonschema`、`github.com/go-sourcemap/sourcemap`、`github.com/google/go-cmp`、`github.com/google/pprof`、`github.com/google/uuid`、`github.com/goph/emperror`、`github.com/json-iterator/go`、`github.com/klauspost/cpuid/v2`、`github.com/kr/text`、`github.com/mailru/easyjson`、`github.com/mattn/go-colorable`、`github.com/mattn/go-isatty`、`github.com/modern-go/concurrent`、`github.com/modern-go/reflect2`、`github.com/nikolalohinski/gonja`、`github.com/pelletier/go-toml/v2`、`github.com/pkg/errors`、`github.com/rogpeppe/go-internal`、`github.com/sirupsen/logrus`、`github.com/slongfield/pyfmt`、`github.com/twitchyliquid64/golang-asm`、`github.com/wk8/go-ordered-map/v2`、`github.com/yargevad/filepathx`、`golang.org/x/arch`、`golang.org/x/crypto`、`golang.org/x/exp`、`golang.org/x/mod`、`golang.org/x/sync`、`golang.org/x/sys`、`golang.org/x/text`
-- `goagent-runtime`（tier5）：`github.com/jackc/pgx/v5`、`github.com/oekit/workflow`、`modernc.org/sqlite`、`github.com/dustin/go-humanize`、`github.com/google/uuid`、`github.com/jackc/pgpassfile`、`github.com/jackc/pgservicefile`、`github.com/jackc/puddle/v2`、`github.com/mattn/go-isatty`、`github.com/ncruces/go-strftime`、`github.com/oekit/logx`、`github.com/remyoudompheng/bigfft`、`golang.org/x/sync`、`golang.org/x/sys`、`golang.org/x/text`、`modernc.org/libc`、`modernc.org/mathutil`、`modernc.org/memory`
 
 ## 模块
 
@@ -180,21 +161,6 @@ oagentkit 是一套**独立矩阵**，与 [oekit](https://oekit.github.io/llms.t
   - 依赖：[llm](https://github.com/oagentkit/llm)、[textx](https://github.com/oagentkit/textx)
   - 安装：`go get github.com/oagentkit/agent@latest`
 
-### 编排判据层 · 依赖 guardx/toolgate 等 tier0~2，判据单源（ADR-0010）
-
-- [goagent-kernel](https://github.com/yi-nology/goagent-kernel): 多智能体编排通用内核：编排是代码，LLM 只做单环节——确定性编排的机制面（报告协议/状态机/事件总线/副作用闸/续跑契约/介入面），不认识任何领域概念
-  - 包：`archcheck`、`artifact`、`artifacttest`、`backend`、`checkpoint`、`commitgate`、`contract`、`controlplane`、`coord`、`cost`、`deadline`、`delegate`、`delegatetest`、`delta`、`dispatch`、`drain`、`egress`、`eval`、`eventbus`、`finalize`、`gatecheck`、`guardset`、`handoff`、`hookengine`、`invocation`、`invocationtest`、`metrics`、`ownership`、`preset`、`protocol`、`ptc`、`raceprobe`、`reconcile`、`retryplan`、`runner`、`runnertest`、`scheduling`、`sideeffect`、`sidetest`、`skilldisclose`、`sop`、`statemachine`、`steer`、`taskboard`、`boardtest`、`tenant`、`tooldisclose`、`trajectory`、`watchdog`、`worker`、`worktree`
-  - 依赖：[guardx](https://github.com/oagentkit/guardx)、[runtime](https://github.com/oagentkit/runtime)、[toolgate](https://github.com/oagentkit/toolgate)、[toolname](https://github.com/oagentkit/toolname)
-  - 安装：`go get github.com/yi-nology/goagent-kernel@latest`
-
-### 装配层 · 依赖 goagent-kernel + agent，只接线不另写判据
-
-- [goagent-runtime](https://github.com/yi-nology/goagent-runtime): Agent 运行时装配层：把 goagent-kernel 的确定性机制装配成业务方可直接用的 runtime（Loop/Pipeline/存储/事件接线与默认口径）
-  - 消歧：Agent 应用运行时装配层（tier5）——非 oagentkit/runtime
-  - 包：`chat`、`pipeline`、`agentloop`、`adjudicate`、`storage`、`sqlitestore`、`sqliteadapter`、`pgstore`、`runtime`、`cluster`、`observe`、`containerbackend`、`llmchat`、`einotool`、`convert`、`trace`、`agentiface`、`preset`、`externalharness`、`container`、`artifactstore`、`artifactstoretest`、`localfs`、`s3`、`control`、`profile`、`workflow`、`workspace`
-  - 依赖：[agent](https://github.com/oagentkit/agent)、[goagent-kernel](https://github.com/yi-nology/goagent-kernel)、[guardx](https://github.com/oagentkit/guardx)
-  - 安装：`go get github.com/yi-nology/goagent-runtime@latest`
-
 ## 场景选型表（按场景直查）
 
 > 组合成本问题的一半是「找不到」——这张表回答「我要做什么 → 用什么」，六组全量。**数据单源是 `matrix-tools/scripts/gen_skill.py` 的 SCENARIOS 手写数据区**（与 oagentkit skill 的场景表同源渲染）；`import 拖累面` 列由 modules.json 的 heavyDeps 现算——import 即拖进 eino / milvus / mcp-go 等重依赖。
@@ -251,40 +217,22 @@ oagentkit 是一套**独立矩阵**，与 [oekit](https://oekit.github.io/llms.t
 | 文本/差异/代码索引/会话压缩/报告指纹 | `textx`（textutil/diffx/codeintel/compact/conversation/reportutil） | — | tier0 纯函数零依赖；compact 三轨 auto-compact 阈值不得写死在实现（有边界测试契约） | — |
 
 
-### 五形态样例入口（goagent-runtime）
-
-场景表各条「拼起来长什么样」的完整可跑样例（`go run` 即通，README ≤10 行，每形态标注所用 tier 与依赖仓）：
-
-- **Simple**（最简模型 + 工具闭环）：[`examples/simple`](https://github.com/yi-nology/goagent-runtime/tree/main/examples/simple)
-- **Workflow**（固定 Step 流程，样例级拼装；真定步执行器的正主是 [goagent-runtime#39](https://github.com/yi-nology/goagent-runtime/issues/39)）：[`examples/workflow`](https://github.com/yi-nology/goagent-runtime/tree/main/examples/workflow)
-- **ReAct**（自主工具循环）：[`examples/react`](https://github.com/yi-nology/goagent-runtime/tree/main/examples/react)
-- **Multi-Agent**（多专家协作，装配上游 `agent/router` + `blackboard`）：[`examples/multiagent`](https://github.com/yi-nology/goagent-runtime/tree/main/examples/multiagent)
-- **Long-running**（长任务中断恢复：Interrupt → Resume，副作用不重放）：[`examples/longrunning`](https://github.com/yi-nology/goagent-runtime/tree/main/examples/longrunning)
-
 ## 机制归属（八机制判据单源）
 
 > 三层（Agent / Runtime / Kernel）的机制判据归属表。**机读单源是 matrix-tools 的 `modules.json` `mechanisms` 字段**（本段是投影）；机制关键词命中的包必须登记归属，否则 `verify_mechanism_ownership.py` 判红。边界与裁决见 matrix-tools `docs/adr/ADR-001`。
 
-- **生命周期** — 单源：`goagent-kernel/contract`（任务/会话状态词表与终态判定（AllStatuses/ClassifyStatus，Stable））；消费方：goagent-runtime
-  - 状态词表单源在 contract（statemachine 的常量是其别名，kernel#354/#357）；agent/agentrun 的 Run 迭代生命周期是编排层自有循环控制、不承载任务状态；进程级钩子归 runtime/hookx（机制件，非状态判定）。
-- **超时** — 单源：`goagent-kernel/deadline`（会话墙钟错误身份（ErrSessionDeadline 定义处，#333 别名自 contract））、`guardx/toolfail`（超时的失败归类与重发语义（ClassTransient 含超时；可重试≠可重发））；消费方：goagent-kernel、toolgate
+- **超时** — 单源：`guardx/toolfail`（超时的失败归类与重发语义（ClassTransient 含超时；可重试≠可重发））；消费方：toolgate
   - 三轴计时实现分立：会话墙钟=goagent-kernel/deadline、模型=llm、工具=toolgate/toolsched——三轴对照表由 oagentkit/guardx#222 交付；「超时算哪类、能否重发」的判据单源 guardx/toolfail。
-- **重试** — 单源：`guardx/toolfail`（可重试性判定（Classify/RetryableReporter；ClassUnknown 不可重试））；消费方：goagent-kernel、toolgate
-  - 同族包：`goagent-kernel/retryplan`
+- **重试** — 单源：`guardx/toolfail`（可重试性判定（Classify/RetryableReporter；ClassUnknown 不可重试））；消费方：toolgate
   - 执行原语（退避/限流/单飞）在矩阵外 oekit/concurrency；llm 经 RetryableReporter 鸭子契约消费判据（不 import toolfail，见 llm ratelimit_retry 注释）；kernel/retryplan 是任务级重试计划，可重试性仍走 toolfail。
-- **失败分类** — 单源：`guardx/toolfail`（调用失败分类学（Class 词表+哨兵+三判定路径））、`mcpkit/iface`（MCP 协议层错误分类（ErrorKind））；消费方：goagent-kernel、toolgate
+- **失败分类** — 单源：`guardx/toolfail`（调用失败分类学（Class 词表+哨兵+三判定路径））、`mcpkit/iface`（MCP 协议层错误分类（ErrorKind））；消费方：toolgate
   - 两层分类轴：toolfail=调用失败语义单源，mcpkit/iface=MCP 协议层分类，两者映射对齐由 oagentkit/mcpkit#173 conformance 钉住；llm 根包 RetryHint bool 分类收编进行中（oagentkit/llm#234）。
-- **状态** — 单源：`goagent-kernel/statemachine`（环节状态枚举与谓词（Valid/枚举；词表值别名 contract #354/#357））
-  - 词表值单点定义在 contract（#357：statemachine 常量是别名）；矩阵内零 import——enum 出口是宿主面（enum.go 头注释：宿主接编排协议要知道合法状态）。
-- **任务调度** — 单源：`agent/dispatch`（可达性/深度/自派发（能不能派））、`goagent-kernel/scheduling`（优先级/公平/配额/背压（怎么排））、`toolgate/toolsched`（并发执行调度（同时跑几个））、`goagent-kernel/dispatch`（改派失败面（失败后还能不能再派、派给谁））；消费方：goagent-runtime
+- **任务调度** — 单源：`agent/dispatch`（可达性/深度/自派发（能不能派））、`toolgate/toolsched`（并发执行调度（同时跑几个））
   - 同族包：`agent/blackboard`
   - 四判据面分立是 kernel ADR-0009 已裁结论，本表不重开；kernel 原可达性门面 v0.35.0 已整包删除（dispatch.go 包头：消费方直连上游 agent/dispatch）。矩阵内 agent/dispatch 由 goagent-runtime 的 examples/multiagent 消费，scheduling/toolsched/kernel-dispatch 零 import（宿主面）。
-- **事件** — 单源：`goagent-kernel/eventbus`（任务事件词表（机制层 snake_case 单源））、`runtime/hookx`（泛型钩子传输（带超时 Hook Runner））、`runtime/notifyx`（泛型通知传输）、`runtime/progress`（泛型广播传输（有损观测总线））；消费方：goagent-runtime、goagent-kernel
-  - 同族包：`runtime/notifyx/hook`、`goagent-kernel/hookengine`
+- **事件** — 单源：`runtime/hookx`（泛型钩子传输（带超时 Hook Runner））、`runtime/notifyx`（泛型通知传输）、`runtime/progress`（泛型广播传输（有损观测总线））
+  - 同族包：`runtime/notifyx/hook`
   - 词表分层单源：机制层 kernel/eventbus（snake_case ~40 事件）+ 应用层 goagent-runtime run_*/worker_*（runtime#42 裁决）；runtime/progress 是泛型有损广播、与任务事件语义不同（llms.txt 易踩坑条目「progress 撞名但语义相反」指的是它与 oekit/concurrency/progress）；hookengine 是 kernel 侧消费 hookx 的引擎。
-- **恢复** — 单源：`goagent-kernel/checkpoint`（断点与续跑（Snapshot/Resume））；消费方：goagent-runtime
-  - 同族包：`goagent-kernel/reconcile`、`goagent-kernel/finalize`、`goagent-kernel/ownership`、`goagent-kernel/drain`、`goagent-kernel/watchdog`
-  - checkpoint 断点/恢复是恢复面的跨仓提供方（goagent-runtime 经 loadHistory/commit 消费）；reconcile 对账、finalize 终态收敛、ownership 租约、watchdog 配对监控、drain 停机排水是同族包（kernel#527 Recovery Plane 清单；drain 不写终态、留给启动对账）。两套分类正交：#527 按 kernel 仓内平面切，本表按跨仓机制族切，不互相改写。
 
 ## 门面仓（已退役）
 

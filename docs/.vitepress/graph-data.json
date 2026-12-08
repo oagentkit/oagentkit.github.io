@@ -1,20 +1,6 @@
 {
   "tiers": [
     {
-      "tier": 5,
-      "label": "tier 5 · 装配层",
-      "desc": "依赖 goagent-kernel + agent，只接线不另写判据",
-      "labelEn": "tier 5 · Assembly",
-      "descEn": "depends on goagent-kernel + agent; wiring only, no criteria of its own"
-    },
-    {
-      "tier": 4,
-      "label": "tier 4 · 编排判据层",
-      "desc": "依赖 guardx/toolgate 等 tier 0~2，编排判据单源（ADR-0010）",
-      "labelEn": "tier 4 · Orchestration Criteria",
-      "descEn": "depends on guardx/toolgate etc. (tier 0~2); single source for orchestration criteria (ADR-0010)"
-    },
-    {
       "tier": 3,
       "label": "tier 3 · 编排层",
       "desc": "依赖 llm 等 tier 2 门面",
@@ -169,24 +155,6 @@
       "packages": 8,
       "eino": true,
       "href": "/modules/agent.html"
-    },
-    {
-      "repo": "goagent-kernel",
-      "tier": 4,
-      "desc": "多智能体编排判据层——状态机/副作用闸/续跑/介入/事件面的确定性机制",
-      "descEn": "multi-agent orchestration criteria layer — deterministic mechanisms: state machine / side-effect gate / resume / intervention / event surface",
-      "packages": 51,
-      "eino": false,
-      "href": "/modules/goagent-kernel.html"
-    },
-    {
-      "repo": "goagent-runtime",
-      "tier": 5,
-      "desc": "Agent 运行时装配层——把 goagent-kernel 判据装配成业务可直接用的 runtime",
-      "descEn": "agent runtime assembly layer — assembles goagent-kernel criteria into a directly usable runtime",
-      "packages": 28,
-      "eino": false,
-      "href": "/modules/goagent-runtime.html"
     }
   ],
   "edges": [
@@ -241,34 +209,6 @@
     {
       "from": "agent",
       "to": "textx"
-    },
-    {
-      "from": "goagent-kernel",
-      "to": "guardx"
-    },
-    {
-      "from": "goagent-kernel",
-      "to": "runtime"
-    },
-    {
-      "from": "goagent-kernel",
-      "to": "toolgate"
-    },
-    {
-      "from": "goagent-kernel",
-      "to": "toolname"
-    },
-    {
-      "from": "goagent-runtime",
-      "to": "agent"
-    },
-    {
-      "from": "goagent-runtime",
-      "to": "goagent-kernel"
-    },
-    {
-      "from": "goagent-runtime",
-      "to": "guardx"
     }
   ],
   "dependents": {
@@ -277,12 +217,7 @@
       "obs",
       "skillkit",
       "toolgate",
-      "tools",
-      "goagent-kernel",
-      "goagent-runtime"
-    ],
-    "runtime": [
-      "goagent-kernel"
+      "tools"
     ],
     "textx": [
       "promptx",
@@ -292,23 +227,11 @@
       "tools",
       "agent"
     ],
-    "toolname": [
-      "goagent-kernel"
-    ],
     "llm": [
       "agent"
     ],
     "mcpkit": [
       "toolgate"
-    ],
-    "toolgate": [
-      "goagent-kernel"
-    ],
-    "agent": [
-      "goagent-runtime"
-    ],
-    "goagent-kernel": [
-      "goagent-runtime"
     ]
   }
 }
