@@ -18,7 +18,7 @@
 
 | 模块 | 层 | 包数 | 最新版 | 仓内依赖 | 第三方地板 |
 | --- | --- | --- | --- | --- | --- |
-| [`guardx`](/modules/guardx.html) | <span class="matrix-tier">tier 0</span> | 13 | `v0.30.1` | <span class="matrix-tier">—</span> | <span class="matrix-tier">零</span> |
+| [`guardx`](/modules/guardx.html) | <span class="matrix-tier">tier 0</span> | 13 | `v0.31.0` | <span class="matrix-tier">—</span> | <span class="matrix-tier">零</span> |
 | [`runtime`](/modules/runtime.html) | <span class="matrix-tier">tier 0</span> | 7 | `v0.14.1` | <span class="matrix-tier">—</span> | <span class="matrix-tier">零</span> |
 | [`textx`](/modules/textx.html) | <span class="matrix-tier">tier 0</span> | 10 | `v0.14.1` | <span class="matrix-tier">—</span> | <span class="matrix-tier">零</span> |
 | [`toolname`](/modules/toolname.html) | <span class="matrix-tier">tier 0</span> | 1 | `v0.2.1` | <span class="matrix-tier">—</span> | <span class="matrix-tier">零</span> |
