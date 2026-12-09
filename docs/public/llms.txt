@@ -17,7 +17,7 @@ oagentkit 是一套**独立矩阵**，与 [oekit](https://oekit.github.io/llms.t
 ## 版本矩阵（机器可读）
 
 - https://oagentkit.github.io/versions.json（由 matrix-tools `scripts/gen_versions.py` 生成）
-- 矩阵数据源：[matrix-tools/modules.json](https://github.com/oagentkit/matrix-tools)（14 模块 / 80 包）
+- 矩阵数据源：[matrix-tools/modules.json](https://github.com/oagentkit/matrix-tools)（14 模块 / 81 包）
 
 ## 破坏性变更
 
@@ -142,7 +142,7 @@ oagentkit 是一套**独立矩阵**，与 [oekit](https://oekit.github.io/llms.t
   - 依赖：[textx](https://github.com/oagentkit/textx)
   - 安装：`go get github.com/oagentkit/rag@latest`
 - [skillkit](https://github.com/oagentkit/skillkit): 技能与资产契约——SKILL.md 渐进披露/领域包布局契约/装配血缘图
-  - 包：`skill`、`pack`、`lineage`
+  - 包：`skill`、`pack`、`lineage`、`disclose`
   - 依赖：[guardx](https://github.com/oagentkit/guardx)、[textx](https://github.com/oagentkit/textx)
   - 安装：`go get github.com/oagentkit/skillkit@latest`
 - [toolgate](https://github.com/oagentkit/toolgate): 工具治理——优先级三层约束/注解驱动并发调度/操作审计门/构造期不可绕过的工具调用链

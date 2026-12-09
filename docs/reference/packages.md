@@ -9,7 +9,7 @@
 | 项 | 值 |
 | --- | --- |
 | 模块 | 14 |
-| 包 | 80 |
+| 包 | 81 |
 | 层 | 4（tier 0 – tier 3） |
 | 组织 | `oagentkit` |
 | 源 | `oagentkit/matrix-tools`（模块与版本两份产物分别生成后对账） |
@@ -28,7 +28,7 @@
 | [`obs`](/modules/obs.html) | <span class="matrix-tier">tier 2</span> | 1 | `v0.10.0` | <span class="matrix-tier">`guardx`</span> | <span class="matrix-tier">零</span> |
 | [`queue`](/modules/queue.html) | <span class="matrix-tier">tier 2</span> | 5 | `v0.13.1` | <span class="matrix-tier">—</span> | <span class="matrix-tier">`github.com/lib/pq`、`modernc.org/sqlite`</span> |
 | [`rag`](/modules/rag.html) | <span class="matrix-tier">tier 2</span> | 6 | `v0.13.1` | <span class="matrix-tier">`textx`</span> | <span class="matrix-tier">`github.com/cloudwego/eino`、`github.com/milvus-io/milvus-sdk-go/v2`、`gopkg.in/yaml.v3`</span> |
-| [`skillkit`](/modules/skillkit.html) | <span class="matrix-tier">tier 2</span> | 3 | `v0.10.8` | <span class="matrix-tier">`textx`、`guardx`</span> | <span class="matrix-tier">`github.com/cloudwego/eino`、`gopkg.in/yaml.v3`、`github.com/Masterminds/semver/v3`</span> |
+| [`skillkit`](/modules/skillkit.html) | <span class="matrix-tier">tier 2</span> | 4 | `v0.10.9` | <span class="matrix-tier">`textx`、`guardx`</span> | <span class="matrix-tier">`github.com/cloudwego/eino`、`gopkg.in/yaml.v3`、`github.com/Masterminds/semver/v3`</span> |
 | [`toolgate`](/modules/toolgate.html) | <span class="matrix-tier">tier 2</span> | 3 | `v0.17.6` | <span class="matrix-tier">`guardx`、`mcpkit`</span> | <span class="matrix-tier">`github.com/cloudwego/eino`、`gopkg.in/yaml.v3`</span> |
 | [`tools`](/modules/tools.html) | <span class="matrix-tier">tier 2</span> | 7 | `v0.17.1` | <span class="matrix-tier">`textx`、`guardx`</span> | <span class="matrix-tier">`github.com/cloudwego/eino`、`mvdan.cc/sh/v3`</span> |
 | [`agent`](/modules/agent.html) | <span class="matrix-tier">tier 3</span> | 8 | `v0.17.1` | <span class="matrix-tier">`llm`、`textx`</span> | <span class="matrix-tier">`github.com/cloudwego/eino`、`github.com/cloudwego/eino-ext/components/model/openai`、`gopkg.in/yaml.v3`</span> |
@@ -101,6 +101,7 @@
 | `skillkit` | `skill` | `github.com/oagentkit/skillkit/skill` | `agentkit/skill` |
 | `skillkit` | `pack` | `github.com/oagentkit/skillkit/pack` | `agentkit/pack` |
 | `skillkit` | `lineage` | `github.com/oagentkit/skillkit/lineage` | `agentkit/lineage` |
+| `skillkit` | `disclose` | `github.com/oagentkit/skillkit/disclose` | `—` |
 | `toolgate` | `toolprior` | `github.com/oagentkit/toolgate/toolprior` | `agentkit/toolprior` |
 | `toolgate` | `toolsched` | `github.com/oagentkit/toolgate/toolsched` | `agentkit/toolsched` |
 | `toolgate` | `policy` | `github.com/oagentkit/toolgate/policy` | `agentkit/policy` |
