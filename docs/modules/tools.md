@@ -11,7 +11,7 @@
 | 仓内依赖 | `textx`、`guardx` |
 | 被依赖 | —（矩阵叶子） |
 | 第三方地板 | `github.com/cloudwego/eino`、`mvdan.cc/sh/v3` |
-| 包数 | 7 |
+| 包数 | 8 |
 
 ## 安装
 
@@ -26,6 +26,7 @@ go get github.com/oagentkit/tools@latest
 | 包 | 说明 |
 | --- | --- |
 | `acpx` | CLI 编码 agent 统一调用（claude / codex / gemini / kimi / mcode 等） |
+| `acpx/codexparse` | codex exec --json JSONL 协议解析内核：会话多键名 / 消息多形态 / 失败分类（error·turn.failed·stream_error）/ 用量别名归一（只有费用不冒充用量）；全量 Scan 与流式 ScanLine 两形态共用一个内核，判据以 runtime externalharness 全量版为准合并（Experimental） |
 | `websearch` | 公开资料检索抽象，接口可插拔（缺省 SearXNG 自建实例） |
 | `workcopy` | Git 工作副本沙箱：隔离环境 + merge-base 校验 |
 | `sast` | 确定性 SAST 前置扫描（不执行被扫代码） |

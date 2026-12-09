@@ -9,7 +9,7 @@
 | 项 | 值 |
 | --- | --- |
 | 模块 | 14 |
-| 包 | 81 |
+| 包 | 83 |
 | 层 | 4（tier 0 – tier 3） |
 | 组织 | `oagentkit` |
 | 源 | `oagentkit/matrix-tools`（模块与版本两份产物分别生成后对账） |
@@ -25,12 +25,12 @@
 | [`promptx`](/modules/promptx.html) | <span class="matrix-tier">tier 1</span> | 6 | `v0.11.1` | <span class="matrix-tier">`textx`、`guardx`</span> | <span class="matrix-tier">零</span> |
 | [`llm`](/modules/llm.html) | <span class="matrix-tier">tier 2</span> | 7 | `v0.27.1` | <span class="matrix-tier">`textx`</span> | <span class="matrix-tier">`github.com/cloudwego/eino`、`github.com/cloudwego/eino-ext/components/model/openai`、`github.com/meguminnnnnnnnn/go-openai`、`go.opentelemetry.io/otel`、`go.opentelemetry.io/otel/sdk`、`go.opentelemetry.io/otel/trace`</span> |
 | [`mcpkit`](/modules/mcpkit.html) | <span class="matrix-tier">tier 2</span> | 3 | `v0.15.1` | <span class="matrix-tier">—</span> | <span class="matrix-tier">`github.com/mark3labs/mcp-go`、`github.com/eino-contrib/jsonschema`、`github.com/cloudwego/eino`</span> |
-| [`obs`](/modules/obs.html) | <span class="matrix-tier">tier 2</span> | 1 | `v0.10.0` | <span class="matrix-tier">`guardx`</span> | <span class="matrix-tier">零</span> |
+| [`obs`](/modules/obs.html) | <span class="matrix-tier">tier 2</span> | 2 | `v0.11.0` | <span class="matrix-tier">`guardx`</span> | <span class="matrix-tier">零</span> |
 | [`queue`](/modules/queue.html) | <span class="matrix-tier">tier 2</span> | 5 | `v0.13.1` | <span class="matrix-tier">—</span> | <span class="matrix-tier">`github.com/lib/pq`、`modernc.org/sqlite`</span> |
 | [`rag`](/modules/rag.html) | <span class="matrix-tier">tier 2</span> | 6 | `v0.13.1` | <span class="matrix-tier">`textx`</span> | <span class="matrix-tier">`github.com/cloudwego/eino`、`github.com/milvus-io/milvus-sdk-go/v2`、`gopkg.in/yaml.v3`</span> |
 | [`skillkit`](/modules/skillkit.html) | <span class="matrix-tier">tier 2</span> | 4 | `v0.10.9` | <span class="matrix-tier">`textx`、`guardx`</span> | <span class="matrix-tier">`github.com/cloudwego/eino`、`gopkg.in/yaml.v3`、`github.com/Masterminds/semver/v3`</span> |
 | [`toolgate`](/modules/toolgate.html) | <span class="matrix-tier">tier 2</span> | 3 | `v0.17.6` | <span class="matrix-tier">`guardx`、`mcpkit`</span> | <span class="matrix-tier">`github.com/cloudwego/eino`、`gopkg.in/yaml.v3`</span> |
-| [`tools`](/modules/tools.html) | <span class="matrix-tier">tier 2</span> | 7 | `v0.17.1` | <span class="matrix-tier">`textx`、`guardx`</span> | <span class="matrix-tier">`github.com/cloudwego/eino`、`mvdan.cc/sh/v3`</span> |
+| [`tools`](/modules/tools.html) | <span class="matrix-tier">tier 2</span> | 8 | `v0.18.0` | <span class="matrix-tier">`textx`、`guardx`</span> | <span class="matrix-tier">`github.com/cloudwego/eino`、`mvdan.cc/sh/v3`</span> |
 | [`agent`](/modules/agent.html) | <span class="matrix-tier">tier 3</span> | 8 | `v0.17.1` | <span class="matrix-tier">`llm`、`textx`</span> | <span class="matrix-tier">`github.com/cloudwego/eino`、`github.com/cloudwego/eino-ext/components/model/openai`、`gopkg.in/yaml.v3`</span> |
 
 ## 全包清单
@@ -87,6 +87,7 @@
 | `mcpkit` | `iface` | `github.com/oagentkit/mcpkit/iface` | `—` |
 | `mcpkit` | `conformance` | `github.com/oagentkit/mcpkit/conformance` | `—` |
 | `obs` | `audit` | `github.com/oagentkit/obs/audit` | `agentkit/audit` |
+| `obs` | `traceproj` | `github.com/oagentkit/obs/traceproj` | `—` |
 | `queue` | `worker` | `github.com/oagentkit/queue/worker` | `agentkit/worker` |
 | `queue` | `worker/pglease` | `github.com/oagentkit/queue/pglease` | `agentkit/worker/pglease` |
 | `queue` | `sqllease` | `github.com/oagentkit/queue/sqllease` | `—` |
@@ -106,6 +107,7 @@
 | `toolgate` | `toolsched` | `github.com/oagentkit/toolgate/toolsched` | `agentkit/toolsched` |
 | `toolgate` | `policy` | `github.com/oagentkit/toolgate/policy` | `agentkit/policy` |
 | `tools` | `acpx` | `github.com/oagentkit/tools/acpx` | `agentkit/acpx` |
+| `tools` | `acpx/codexparse` | `github.com/oagentkit/tools/acpx/codexparse` | `—` |
 | `tools` | `websearch` | `github.com/oagentkit/tools/websearch` | `agentkit/websearch` |
 | `tools` | `workcopy` | `github.com/oagentkit/tools/workcopy` | `agentkit/workcopy` |
 | `tools` | `sast` | `github.com/oagentkit/tools/sast` | `agentkit/sast` |

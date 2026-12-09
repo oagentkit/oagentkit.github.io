@@ -17,7 +17,7 @@ oagentkit 是一套**独立矩阵**，与 [oekit](https://oekit.github.io/llms.t
 ## 版本矩阵（机器可读）
 
 - https://oagentkit.github.io/versions.json（由 matrix-tools `scripts/gen_versions.py` 生成）
-- 矩阵数据源：[matrix-tools/modules.json](https://github.com/oagentkit/matrix-tools)（14 模块 / 81 包）
+- 矩阵数据源：[matrix-tools/modules.json](https://github.com/oagentkit/matrix-tools)（14 模块 / 83 包）
 
 ## 破坏性变更
 
@@ -131,7 +131,7 @@ oagentkit 是一套**独立矩阵**，与 [oekit](https://oekit.github.io/llms.t
   - 包：`mcp`、`iface`、`conformance`
   - 安装：`go get github.com/oagentkit/mcpkit@latest`
 - [obs](https://github.com/oagentkit/obs): 敏感操作审计——结构化审计留痕，字段值统一经 logredact 打码（不引 eino 框架）
-  - 包：`audit`
+  - 包：`audit`、`traceproj`
   - 依赖：[guardx](https://github.com/oagentkit/guardx)
   - 安装：`go get github.com/oagentkit/obs@latest`
 - [queue](https://github.com/oagentkit/queue): DB 即队列 + Postgres Lease 选主——任务表驱动的工作池与主备单活回调
@@ -150,7 +150,7 @@ oagentkit 是一套**独立矩阵**，与 [oekit](https://oekit.github.io/llms.t
   - 依赖：[guardx](https://github.com/oagentkit/guardx)、[mcpkit](https://github.com/oagentkit/mcpkit)
   - 安装：`go get github.com/oagentkit/toolgate@latest`
 - [tools](https://github.com/oagentkit/tools): 外部工具接入——CLI 编码 agent 统一调用/公开资料检索/git 工作副本沙箱/确定性 SAST 扫描/Shell 命令静态裁决
-  - 包：`acpx`、`websearch`、`workcopy`、`sast`、`bashguard`、`bgjob`、`cmdpolicy`
+  - 包：`acpx`、`codexparse`、`websearch`、`workcopy`、`sast`、`bashguard`、`bgjob`、`cmdpolicy`
   - 依赖：[guardx](https://github.com/oagentkit/guardx)、[textx](https://github.com/oagentkit/textx)
   - 安装：`go get github.com/oagentkit/tools@latest`
 

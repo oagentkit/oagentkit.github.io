@@ -98,7 +98,7 @@
       "tier": 2,
       "desc": "敏感操作的结构化审计留痕",
       "descEn": "structured audit trails for sensitive operations",
-      "packages": 1,
+      "packages": 2,
       "eino": false,
       "href": "/modules/obs.html"
     },
@@ -143,7 +143,7 @@
       "tier": 2,
       "desc": "CLI 编码 agent 统一调用/公开检索/git 沙箱/SAST 扫描/Shell 静态裁决",
       "descEn": "unified CLI coding-agent invocation / public retrieval / git sandbox / SAST scan / shell static adjudication",
-      "packages": 7,
+      "packages": 8,
       "eino": true,
       "href": "/modules/tools.html"
     },
