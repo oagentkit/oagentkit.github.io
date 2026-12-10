@@ -143,7 +143,7 @@
       "tier": 2,
       "desc": "CLI 编码 agent 统一调用/公开检索/git 沙箱/SAST 扫描/Shell 静态裁决",
       "descEn": "unified CLI coding-agent invocation / public retrieval / git sandbox / SAST scan / shell static adjudication",
-      "packages": 8,
+      "packages": 9,
       "eino": true,
       "href": "/modules/tools.html"
     },
@@ -152,7 +152,7 @@
       "tier": 3,
       "desc": "ReAct 运行样板/反思循环/意图路由/多专家黑板/派发守卫/澄清",
       "descEn": "ReAct run templates / reflection loops / intent routing / multi-expert blackboard / dispatch guards / clarification",
-      "packages": 8,
+      "packages": 9,
       "eino": true,
       "href": "/modules/agent.html"
     }
