@@ -11,7 +11,7 @@ Agent 编排——ReAct 运行样板/计划先行/反思循环/意图路由/多�
 | 仓内依赖 | `llm`、`textx` |
 | 被依赖 | —（矩阵叶子） |
 | 第三方地板 | `github.com/cloudwego/eino`、`github.com/cloudwego/eino-ext/components/model/openai`、`gopkg.in/yaml.v3` |
-| 包数 | 8 |
+| 包数 | 9 |
 
 ## 安装
 
@@ -33,6 +33,7 @@ go get github.com/oagentkit/agent@latest
 | `dispatch` | 通用派发守卫：allow 矩阵 + 深度上限 + 自派发拒绝 |
 | `clarify` | 澄清与标准化词表内核 |
 | `roundguard` |  |
+| `msg` | Agent↔模型中立消息数据面：Message/ToolCall/ToolSpec/Delta/Response + Role/DeltaKind 传输词表；Usage canonical 五字段止住四份 Usage 分叉；DeltaAggregator 按 Index 归组累加；零依赖（stdlib only） |
 
 ## 本仓硬规则
 
