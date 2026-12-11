@@ -9,7 +9,7 @@
 | 项 | 值 |
 | --- | --- |
 | 模块 | 14 |
-| 包 | 85 |
+| 包 | 87 |
 | 层 | 4（tier 0 – tier 3） |
 | 组织 | `oagentkit` |
 | 源 | `oagentkit/matrix-tools`（模块与版本两份产物分别生成后对账） |
@@ -18,20 +18,20 @@
 
 | 模块 | 层 | 包数 | 最新版 | 仓内依赖 | 第三方地板 |
 | --- | --- | --- | --- | --- | --- |
-| [`guardx`](/modules/guardx.html) | <span class="matrix-tier">tier 0</span> | 13 | `v0.32.0` | <span class="matrix-tier">—</span> | <span class="matrix-tier">零</span> |
-| [`runtime`](/modules/runtime.html) | <span class="matrix-tier">tier 0</span> | 7 | `v0.14.1` | <span class="matrix-tier">—</span> | <span class="matrix-tier">零</span> |
-| [`textx`](/modules/textx.html) | <span class="matrix-tier">tier 0</span> | 10 | `v0.14.1` | <span class="matrix-tier">—</span> | <span class="matrix-tier">零</span> |
+| [`guardx`](/modules/guardx.html) | <span class="matrix-tier">tier 0</span> | 13 | `v0.33.0` | <span class="matrix-tier">—</span> | <span class="matrix-tier">零</span> |
+| [`runtime`](/modules/runtime.html) | <span class="matrix-tier">tier 0</span> | 7 | `v0.14.2` | <span class="matrix-tier">—</span> | <span class="matrix-tier">零</span> |
+| [`textx`](/modules/textx.html) | <span class="matrix-tier">tier 0</span> | 10 | `v0.15.0` | <span class="matrix-tier">—</span> | <span class="matrix-tier">零</span> |
 | [`toolname`](/modules/toolname.html) | <span class="matrix-tier">tier 0</span> | 1 | `v0.2.1` | <span class="matrix-tier">—</span> | <span class="matrix-tier">零</span> |
 | [`promptx`](/modules/promptx.html) | <span class="matrix-tier">tier 1</span> | 6 | `v0.12.0` | <span class="matrix-tier">`textx`、`guardx`</span> | <span class="matrix-tier">零</span> |
-| [`llm`](/modules/llm.html) | <span class="matrix-tier">tier 2</span> | 7 | `v0.27.2` | <span class="matrix-tier">`textx`</span> | <span class="matrix-tier">`github.com/cloudwego/eino`、`github.com/cloudwego/eino-ext/components/model/openai`、`github.com/meguminnnnnnnnn/go-openai`、`go.opentelemetry.io/otel`、`go.opentelemetry.io/otel/sdk`、`go.opentelemetry.io/otel/trace`</span> |
-| [`mcpkit`](/modules/mcpkit.html) | <span class="matrix-tier">tier 2</span> | 3 | `v0.15.1` | <span class="matrix-tier">—</span> | <span class="matrix-tier">`github.com/mark3labs/mcp-go`、`github.com/eino-contrib/jsonschema`、`github.com/cloudwego/eino`</span> |
+| [`llm`](/modules/llm.html) | <span class="matrix-tier">tier 2</span> | 7 | `v0.27.3` | <span class="matrix-tier">`textx`</span> | <span class="matrix-tier">`github.com/cloudwego/eino`、`github.com/cloudwego/eino-ext/components/model/openai`、`github.com/meguminnnnnnnnn/go-openai`、`go.opentelemetry.io/otel`、`go.opentelemetry.io/otel/sdk`、`go.opentelemetry.io/otel/trace`</span> |
+| [`mcpkit`](/modules/mcpkit.html) | <span class="matrix-tier">tier 2</span> | 3 | `v0.16.0` | <span class="matrix-tier">—</span> | <span class="matrix-tier">`github.com/mark3labs/mcp-go`、`github.com/eino-contrib/jsonschema`、`github.com/cloudwego/eino`</span> |
 | [`obs`](/modules/obs.html) | <span class="matrix-tier">tier 2</span> | 2 | `v0.11.2` | <span class="matrix-tier">`guardx`</span> | <span class="matrix-tier">零</span> |
 | [`queue`](/modules/queue.html) | <span class="matrix-tier">tier 2</span> | 5 | `v0.13.2` | <span class="matrix-tier">—</span> | <span class="matrix-tier">`github.com/lib/pq`、`modernc.org/sqlite`</span> |
 | [`rag`](/modules/rag.html) | <span class="matrix-tier">tier 2</span> | 6 | `v0.13.2` | <span class="matrix-tier">`textx`</span> | <span class="matrix-tier">`github.com/cloudwego/eino`、`github.com/milvus-io/milvus-sdk-go/v2`、`gopkg.in/yaml.v3`</span> |
 | [`skillkit`](/modules/skillkit.html) | <span class="matrix-tier">tier 2</span> | 4 | `v0.10.10` | <span class="matrix-tier">`textx`、`guardx`</span> | <span class="matrix-tier">`github.com/cloudwego/eino`、`gopkg.in/yaml.v3`、`github.com/Masterminds/semver/v3`</span> |
-| [`toolgate`](/modules/toolgate.html) | <span class="matrix-tier">tier 2</span> | 3 | `v0.17.7` | <span class="matrix-tier">`guardx`、`mcpkit`</span> | <span class="matrix-tier">`github.com/cloudwego/eino`、`gopkg.in/yaml.v3`</span> |
-| [`tools`](/modules/tools.html) | <span class="matrix-tier">tier 2</span> | 9 | `v0.19.1` | <span class="matrix-tier">`textx`、`guardx`</span> | <span class="matrix-tier">`github.com/cloudwego/eino`、`mvdan.cc/sh/v3`</span> |
-| [`agent`](/modules/agent.html) | <span class="matrix-tier">tier 3</span> | 9 | `v0.18.1` | <span class="matrix-tier">`llm`、`textx`</span> | <span class="matrix-tier">`github.com/cloudwego/eino`、`github.com/cloudwego/eino-ext/components/model/openai`、`gopkg.in/yaml.v3`</span> |
+| [`toolgate`](/modules/toolgate.html) | <span class="matrix-tier">tier 2</span> | 5 | `v0.18.0` | <span class="matrix-tier">`guardx`、`mcpkit`</span> | <span class="matrix-tier">`github.com/cloudwego/eino`、`gopkg.in/yaml.v3`</span> |
+| [`tools`](/modules/tools.html) | <span class="matrix-tier">tier 2</span> | 9 | `v0.20.0` | <span class="matrix-tier">`textx`、`guardx`</span> | <span class="matrix-tier">`github.com/cloudwego/eino`、`mvdan.cc/sh/v3`</span> |
+| [`agent`](/modules/agent.html) | <span class="matrix-tier">tier 3</span> | 9 | `v0.18.2` | <span class="matrix-tier">`llm`、`textx`</span> | <span class="matrix-tier">`github.com/cloudwego/eino`、`github.com/cloudwego/eino-ext/components/model/openai`、`gopkg.in/yaml.v3`</span> |
 
 ## 全包清单
 
@@ -106,6 +106,8 @@
 | `toolgate` | `toolprior` | `github.com/oagentkit/toolgate/toolprior` | `agentkit/toolprior` |
 | `toolgate` | `toolsched` | `github.com/oagentkit/toolgate/toolsched` | `agentkit/toolsched` |
 | `toolgate` | `policy` | `github.com/oagentkit/toolgate/policy` | `agentkit/policy` |
+| `toolgate` | `gatecheck` | `github.com/oagentkit/toolgate/gatecheck` | `—` |
+| `toolgate` | `preset` | `github.com/oagentkit/toolgate/preset` | `—` |
 | `tools` | `acpx` | `github.com/oagentkit/tools/acpx` | `agentkit/acpx` |
 | `tools` | `acpx/codexparse` | `github.com/oagentkit/tools/acpx/codexparse` | `—` |
 | `tools` | `websearch` | `github.com/oagentkit/tools/websearch` | `agentkit/websearch` |
