@@ -11,7 +11,7 @@
 | 仓内依赖 | `guardx`、`mcpkit` |
 | 被依赖 | —（矩阵叶子） |
 | 第三方地板 | `github.com/cloudwego/eino`、`gopkg.in/yaml.v3` |
-| 包数 | 3 |
+| 包数 | 5 |
 
 ## 安装
 
@@ -28,6 +28,8 @@ go get github.com/oagentkit/toolgate@latest
 | `toolprior` | 工具优先级三层约束（收紧语义，下层已设的限制不得放宽） |
 | `toolsched` | 注解驱动的工具并发调度与去重 |
 | `policy` | 操作审计门：敏感工具调用的策略判定 |
+| `gatecheck` | 审批层与沙箱层的联合判据——「两层是否都同意」的单点（policy 审批裁决 × guardx/sandbox 档位与预算） |
+| `preset` | 具名权限预设：把「隔离档位 × 审批模式 × 出口策略」三件散参数收成一份不可变、可自检的整份配置 |
 
 ## 本仓硬规则
 

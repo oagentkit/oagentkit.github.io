@@ -134,7 +134,7 @@
       "tier": 2,
       "desc": "工具优先级/并发调度/操作审计门/不可绕过的调用链",
       "descEn": "tool priority / concurrent scheduling / audit gate / non-bypassable call chain",
-      "packages": 3,
+      "packages": 5,
       "eino": true,
       "href": "/modules/toolgate.html"
     },
