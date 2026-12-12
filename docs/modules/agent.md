@@ -25,14 +25,14 @@ go get github.com/oagentkit/agent@latest
 
 | 包 | 说明 |
 | --- | --- |
-| `iface` |  |
+| `iface` | Agent 执行面的协议中立声明：「一个 Agent 是什么、一次执行怎么读」（`Run(ctx, Input) (Result, error)` 窄接口，纯声明零依赖） |
 | `agentrun` | ReAct 运行样板与计划先行（PlanAndExecute）编排 |
 | `reflection` | 反思循环 |
 | `router` | 显式意图路由 |
 | `blackboard` | 无中心多专家协作黑板 |
 | `dispatch` | 通用派发守卫：allow 矩阵 + 深度上限 + 自派发拒绝 |
 | `clarify` | 澄清与标准化词表内核 |
-| `roundguard` |  |
+| `roundguard` | 回合守卫：模型侧循环的结局分类 / 次数预算 / 无进展检测与组合结论（跨宿主共享判据） |
 | `msg` | Agent↔模型中立消息数据面：Message/ToolCall/ToolSpec/Delta/Response + Role/DeltaKind 传输词表；Usage canonical 五字段止住四份 Usage 分叉；DeltaAggregator 按 Index 归组累加；零依赖（stdlib only） |
 
 ## 本仓硬规则

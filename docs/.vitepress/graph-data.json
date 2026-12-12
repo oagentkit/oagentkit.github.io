@@ -44,7 +44,7 @@
       "tier": 0,
       "desc": "agent 进程运行时——流式节控/泛型事件总线/子进程环境/热插拔/钩子",
       "descEn": "agent process runtime — stream pacing / generic event bus / subprocess env / hot-swap / hooks",
-      "packages": 7,
+      "packages": 8,
       "eino": false,
       "href": "/modules/runtime.html"
     },
@@ -134,7 +134,7 @@
       "tier": 2,
       "desc": "工具优先级/并发调度/操作审计门/不可绕过的调用链",
       "descEn": "tool priority / concurrent scheduling / audit gate / non-bypassable call chain",
-      "packages": 3,
+      "packages": 6,
       "eino": true,
       "href": "/modules/toolgate.html"
     },
