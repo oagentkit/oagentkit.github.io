@@ -148,7 +148,7 @@ oagentkit 是一套**独立矩阵**，与 [oekit](https://oekit.github.io/llms.t
   - 安装：`go get github.com/oagentkit/skillkit@latest`
 - [toolgate](https://github.com/oagentkit/toolgate): 工具治理——优先级三层约束/注解驱动并发调度/操作审计门/构造期不可绕过的工具调用链
   - 包：`toolprior`、`toolsched`、`policy`、`gatecheck`、`preset`、`tooldisclose`
-  - 依赖：[guardx](https://github.com/oagentkit/guardx)、[mcpkit](https://github.com/oagentkit/mcpkit)
+  - 依赖：[guardx](https://github.com/oagentkit/guardx)、[mcpkit](https://github.com/oagentkit/mcpkit)、[toolname](https://github.com/oagentkit/toolname)
   - 安装：`go get github.com/oagentkit/toolgate@latest`
 - [tools](https://github.com/oagentkit/tools): 外部工具接入——CLI 编码 agent 统一调用/公开资料检索/git 工作副本沙箱/确定性 SAST 扫描/Shell 命令静态裁决
   - 包：`acpx`、`codexparse`、`websearch`、`workcopy`、`sast`、`bashguard`、`bgjob`、`cmdpolicy`、`harness`

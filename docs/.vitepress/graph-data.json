@@ -195,6 +195,10 @@
       "to": "mcpkit"
     },
     {
+      "from": "toolgate",
+      "to": "toolname"
+    },
+    {
       "from": "tools",
       "to": "textx"
     },
@@ -226,6 +230,9 @@
       "skillkit",
       "tools",
       "agent"
+    ],
+    "toolname": [
+      "toolgate"
     ],
     "llm": [
       "agent"

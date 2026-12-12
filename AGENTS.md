@@ -33,10 +33,13 @@ scripts/gen_module_pages.py     页面 + 依赖图数据生成器
   的 `matrix-tools/modules.json` 定义了 14 个模块及其 `packages` / `pkgDesc` / `tier` /
   `dependsOn` / `heavyDeps` / `agentNotes` / `loggingRule` 等字段。
   那边用它生成各仓的 README / AGENTS.md 与 `llms.txt`。
-- **本仓 `data/modules.json` 是该文件的副本**，schema 相同、内容必须**逐字段一致**。
+- **本仓持有该文件的两份副本**，schema 相同、内容必须**逐字段一致**：
+  - `data/modules.json` —— 站点侧的模块数据源（`gen_module_pages.py` 吃它）；
+  - `docs/public/modules.json` —— 对外发布的静态副本（`https://oagentkit.github.io/modules.json`）。
+
   改模块信息（加包、改分层、改依赖）时：
   1. 先在 `matrix-tools` 仓改源并提交；
-  2. 再把源同步到本仓 `data/modules.json`；
+  2. 再把源同步到本仓的**两份**副本（`data/modules.json` 与 `docs/public/modules.json`）；
   3. 然后 `npm run gen:modules` 重新生成。
 - **禁止在本仓单方面发明模块信息。** 站点与源一旦漂移，就会出现两套互相矛盾的对外清单：
   AI Agent 读的 `docs/public/llms.txt` 里有某个包，人类读的模块页/依赖图里没有——
@@ -45,13 +48,14 @@ scripts/gen_module_pages.py     页面 + 依赖图数据生成器
 
 ### 生成物不许手改
 
-以下 **23 个文件**由 `data/modules.json` 生成（`npm run gen:modules` 实时数，写死的
-计数会随矩阵增长变假——本仓有过 17 vs 22 的陈旧实录），**手改会被 CI 直接拦下**
+以下文件由 `data/modules.json` 生成（`npm run gen:modules` 实时数，**总数以
+`python3 scripts/gen_module_pages.py --check` 的实时计数为准**——写死的计数会随矩阵增长
+变假，本仓有过 17 vs 22 的陈旧实录），**手改会被 CI 直接拦下**
 （`python3 scripts/gen_module_pages.py --check`，在两个 workflow 里各跑一次：
 `.github/workflows/build.yml` 拦 **PR**、`.github/workflows/pages.yml` 拦 **push main**）：
 
 ```
-docs/modules/*.md（16 个模块页 + docs/modules/index.md）
+docs/modules/*.md（每个矩阵模块一页 + docs/modules/index.md）
 docs/parts/matrix-table.md
 docs/en/parts/matrix-table.md
 docs/reference/packages.md、docs/reference/pitfalls.md
@@ -64,12 +68,17 @@ docs/.vitepress/graph-data.json
 - `docs/guide/*.md` 与 `docs/index.md` 是手写的，不受此约束 —— 但里面引用的模块事实
   （包名、分层、依赖方向）仍要与数据源对得上。
 
-### llms.txt / versions.json / scenarios.md 是副本
+### llms.txt / versions.json / modules.json / scenarios.md 是副本
 
 - `docs/public/llms.txt` 由 `matrix-tools/scripts/gen_llms_txt.py` 从矩阵源生成，
   本仓只持有**逐字节一致的副本**；需要更新时去 `matrix-tools` 重新生成再同步过来。
 - `docs/public/versions.json` 是 `matrix-tools/versions.json` 的副本，字段 `fromLegacy` /
   `importPath` 是机器可读的旧 import 路径映射，改动同样以源为准。
+- `docs/public/modules.json` 是 `matrix-tools/modules.json` 的副本（与 `data/modules.json`
+  同源、同内容）——对外发布的静态清单，AI Agent 直接读它。
+  ⚠️ **两份副本都要同步**：只改 `data/modules.json` 会让矩阵源仓的 `site-modules-copy`
+  门禁判红（它同时比这两份），而漏改不会在本仓 CI 里暴露。
+  同步入口：`matrix-tools` 的 `scripts/release.py sync-matrix`（源先、副本后）。
 - `docs/reference/scenarios.md`（场景选型表）由 `matrix-tools/scripts/gen_llms_txt.py
   --out-page` 生成，同样是**逐字节副本**——数据单源在 matrix-tools `gen_skill.py` 的
   SCENARIOS 手写数据区。手改会被 matrix-tools `site-modules-copy` 的
@@ -83,7 +92,7 @@ python3 scripts/gen_module_pages.py --check   # CI 的校验命令：生成物�
 npm run gen:modules                          # 如上一步报不同步，改数据源后重新生成
 ```
 
-`--check` 必须输出 `OK：23 个生成文件均与 modules.json 同步` 才算通过。
+`--check` 必须输出 `OK：<N> 个生成文件均与 modules.json 同步`（N = 实时计数）才算通过。
 CI 还会跑 `npm ci` + `npm run docs:build`，并断言 `docs/.vitepress/dist/guide/ai-agent.html` 存在 ——
 在 **PR**（`build.yml`，只构建不部署）与 **push main**（`pages.yml`，构建后部署）两条路径上都跑。
 
