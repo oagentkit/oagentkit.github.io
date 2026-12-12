@@ -35,7 +35,7 @@ oagentkit 是 **14 个独立发版的 Go 模块**，依赖严格自底向上，�
 | [`queue`](/modules/queue.html) | DB 即队列 + Postgres 选主 Lease | <span class="matrix-tier">—</span> |
 | [`rag`](/modules/rag.html) | 知识检索与本体层——向量化/混合召回/重排 + 实体关系本体契约 | <span class="matrix-tier">`textx`</span> |
 | [`skillkit`](/modules/skillkit.html) | SKILL.md 渐进披露 + 领域包契约 + 装配血缘 | <span class="matrix-tier">`textx`、`guardx`</span> |
-| [`toolgate`](/modules/toolgate.html) | 工具优先级/并发调度/操作审计门/不可绕过的调用链 | <span class="matrix-tier">`guardx`、`mcpkit`</span> |
+| [`toolgate`](/modules/toolgate.html) | 工具优先级/并发调度/操作审计门/不可绕过的调用链 | <span class="matrix-tier">`guardx`、`mcpkit`、`toolname`</span> |
 | [`tools`](/modules/tools.html) | CLI 编码 agent 统一调用/公开检索/git 沙箱/SAST 扫描/Shell 静态裁决 | <span class="matrix-tier">`textx`、`guardx`</span> |
 
 ## tier 3 · 编排层

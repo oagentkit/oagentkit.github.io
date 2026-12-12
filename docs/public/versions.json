@@ -9,7 +9,7 @@
   "sourceMatrix": "git.enjoye.top/enjoydream/agentkit",
   "tierCount": 4,
   "moduleCount": 14,
-  "packageCount": 87,
+  "packageCount": 89,
   "modules": [
     {
       "repo": "textx",
@@ -305,7 +305,7 @@
       "repo": "runtime",
       "url": "https://github.com/oagentkit/runtime",
       "tier": 0,
-      "latest": "v0.14.3",
+      "latest": "v0.15.0",
       "packages": [
         {
           "pkg": "pacer",
@@ -339,6 +339,10 @@
         {
           "pkg": "notifyx/hook",
           "importPath": "github.com/oagentkit/runtime/notifyx/hook"
+        },
+        {
+          "pkg": "delta",
+          "importPath": "github.com/oagentkit/runtime/delta"
         }
       ],
       "matrixDeps": [],
@@ -652,6 +656,22 @@
               "dep": "github.com/oekit/pkg",
               "from": "v0.78.0",
               "to": "v0.79.0"
+            }
+          ]
+        },
+        {
+          "version": "v0.15.0",
+          "date": "2026-12-13",
+          "bumps": [
+            {
+              "dep": "github.com/oekit/concurrency",
+              "from": "v0.49.0",
+              "to": "v0.50.0"
+            },
+            {
+              "dep": "github.com/oekit/pkg",
+              "from": "v0.79.0",
+              "to": "v0.82.0"
             }
           ]
         }
@@ -4877,7 +4897,7 @@
       "repo": "toolgate",
       "url": "https://github.com/oagentkit/toolgate",
       "tier": 2,
-      "latest": "v0.18.1",
+      "latest": "v0.19.0",
       "packages": [
         {
           "pkg": "toolprior",
@@ -4901,6 +4921,10 @@
         {
           "pkg": "preset",
           "importPath": "github.com/oagentkit/toolgate/preset"
+        },
+        {
+          "pkg": "tooldisclose",
+          "importPath": "github.com/oagentkit/toolgate/tooldisclose"
         }
       ],
       "matrixDeps": [
@@ -4911,6 +4935,10 @@
         {
           "repo": "mcpkit",
           "url": "https://github.com/oagentkit/mcpkit"
+        },
+        {
+          "repo": "toolname",
+          "url": "https://github.com/oagentkit/toolname"
         }
       ],
       "breakingIndex": [
@@ -5621,6 +5649,27 @@
               "dep": "github.com/oekit/pkg",
               "from": "v0.76.0",
               "to": "v0.79.0"
+            }
+          ]
+        },
+        {
+          "version": "v0.19.0",
+          "date": "2026-12-13",
+          "bumps": [
+            {
+              "dep": "github.com/oagentkit/toolname",
+              "from": null,
+              "to": "v0.2.1"
+            },
+            {
+              "dep": "github.com/oekit/concurrency",
+              "from": "v0.49.0",
+              "to": "v0.50.0"
+            },
+            {
+              "dep": "github.com/oekit/pkg",
+              "from": "v0.79.0",
+              "to": "v0.82.0"
             }
           ]
         }

@@ -11,7 +11,7 @@ Agent 进程运行时——LLM token 流式节控/泛型事件总线/子进程�
 | 仓内依赖 | —（零仓内依赖） |
 | 被依赖 | —（矩阵叶子） |
 | 第三方地板 | 零 |
-| 包数 | 7 |
+| 包数 | 8 |
 
 ## 安装
 
@@ -32,6 +32,7 @@ go get github.com/oagentkit/runtime@latest
 | `hookx` | 外部 hook 拦截协议：在关键拦截点派生子进程，stdin 喂 JSON |
 | `notifyx` | 生命周期事件通知出口（notify sink）：归一化事件契约可靠外发（webhook/HTTP），Emit 永不阻塞主流程，丢弃计数 + OnDrop 可观测 |
 | `notifyx/hook` | 挂点侧官方 shim：平台 shell 协议载荷归一化为 notifyx.Payload，映射表/ack 轮询/跨进程节流单源，cmd/notifyx-hook 供 hooks 一行接入 |
+| `delta` | (kind, iteration) 键控增量节流（惰性建流/权威快照优先/确定性收口扫序）+ 跨分片 `<think>` 标签分流（安全发射窗口）；pacer 同族键控层，自 goagent-kernel#660 收编（runtime#170） |
 
 ## 本仓硬规则
 
