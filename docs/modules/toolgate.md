@@ -8,10 +8,10 @@
 | --- | --- |
 | 层 | tier 2 · 集成层（依赖 tier 0/1 + 重第三方地板） |
 | oekit 对应 | `middleware` |
-| 仓内依赖 | `guardx`、`mcpkit` |
+| 仓内依赖 | `guardx`、`mcpkit`、`toolname` |
 | 被依赖 | —（矩阵叶子） |
 | 第三方地板 | `github.com/cloudwego/eino`、`gopkg.in/yaml.v3` |
-| 包数 | 5 |
+| 包数 | 6 |
 
 ## 安装
 
@@ -30,6 +30,7 @@ go get github.com/oagentkit/toolgate@latest
 | `policy` | 操作审计门：敏感工具调用的策略判定 |
 | `gatecheck` | 审批层与沙箱层的联合判据——「两层是否都同意」的单点（policy 审批裁决 × guardx/sandbox 档位与预算） |
 | `preset` | 具名权限预设：把「隔离档位 × 审批模式 × 出口策略」三件散参数收成一份不可变、可自检的整份配置 |
+| `tooldisclose` | 渐进式工具披露 + 执行门禁：模型可见面从 schema 派生（toolname 净化单源）、披露完整性门两类失败二分（在目录未取回=可恢复 / 不在目录=不可恢复）、检索/占位符、guardx/invoke Stage 适配；自 goagent-kernel#660 收编（toolgate#189） |
 
 ## 本仓硬规则
 

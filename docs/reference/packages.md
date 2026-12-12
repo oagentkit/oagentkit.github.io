@@ -9,7 +9,7 @@
 | 项 | 值 |
 | --- | --- |
 | 模块 | 14 |
-| 包 | 87 |
+| 包 | 89 |
 | 层 | 4（tier 0 – tier 3） |
 | 组织 | `oagentkit` |
 | 源 | `oagentkit/matrix-tools`（模块与版本两份产物分别生成后对账） |
@@ -19,7 +19,7 @@
 | 模块 | 层 | 包数 | 最新版 | 仓内依赖 | 第三方地板 |
 | --- | --- | --- | --- | --- | --- |
 | [`guardx`](/modules/guardx.html) | <span class="matrix-tier">tier 0</span> | 13 | `v0.33.1` | <span class="matrix-tier">—</span> | <span class="matrix-tier">零</span> |
-| [`runtime`](/modules/runtime.html) | <span class="matrix-tier">tier 0</span> | 7 | `v0.14.3` | <span class="matrix-tier">—</span> | <span class="matrix-tier">零</span> |
+| [`runtime`](/modules/runtime.html) | <span class="matrix-tier">tier 0</span> | 8 | `v0.15.0` | <span class="matrix-tier">—</span> | <span class="matrix-tier">零</span> |
 | [`textx`](/modules/textx.html) | <span class="matrix-tier">tier 0</span> | 10 | `v0.16.0` | <span class="matrix-tier">—</span> | <span class="matrix-tier">零</span> |
 | [`toolname`](/modules/toolname.html) | <span class="matrix-tier">tier 0</span> | 1 | `v0.2.1` | <span class="matrix-tier">—</span> | <span class="matrix-tier">零</span> |
 | [`promptx`](/modules/promptx.html) | <span class="matrix-tier">tier 1</span> | 6 | `v0.12.1` | <span class="matrix-tier">`textx`、`guardx`</span> | <span class="matrix-tier">零</span> |
@@ -29,7 +29,7 @@
 | [`queue`](/modules/queue.html) | <span class="matrix-tier">tier 2</span> | 5 | `v0.13.3` | <span class="matrix-tier">—</span> | <span class="matrix-tier">`github.com/lib/pq`、`modernc.org/sqlite`</span> |
 | [`rag`](/modules/rag.html) | <span class="matrix-tier">tier 2</span> | 6 | `v0.13.3` | <span class="matrix-tier">`textx`</span> | <span class="matrix-tier">`github.com/cloudwego/eino`、`github.com/milvus-io/milvus-sdk-go/v2`、`gopkg.in/yaml.v3`</span> |
 | [`skillkit`](/modules/skillkit.html) | <span class="matrix-tier">tier 2</span> | 4 | `v0.10.10` | <span class="matrix-tier">`textx`、`guardx`</span> | <span class="matrix-tier">`github.com/cloudwego/eino`、`gopkg.in/yaml.v3`、`github.com/Masterminds/semver/v3`</span> |
-| [`toolgate`](/modules/toolgate.html) | <span class="matrix-tier">tier 2</span> | 5 | `v0.18.1` | <span class="matrix-tier">`guardx`、`mcpkit`</span> | <span class="matrix-tier">`github.com/cloudwego/eino`、`gopkg.in/yaml.v3`</span> |
+| [`toolgate`](/modules/toolgate.html) | <span class="matrix-tier">tier 2</span> | 6 | `v0.19.0` | <span class="matrix-tier">`guardx`、`mcpkit`、`toolname`</span> | <span class="matrix-tier">`github.com/cloudwego/eino`、`gopkg.in/yaml.v3`</span> |
 | [`tools`](/modules/tools.html) | <span class="matrix-tier">tier 2</span> | 9 | `v0.20.1` | <span class="matrix-tier">`textx`、`guardx`</span> | <span class="matrix-tier">`github.com/cloudwego/eino`、`mvdan.cc/sh/v3`</span> |
 | [`agent`](/modules/agent.html) | <span class="matrix-tier">tier 3</span> | 9 | `v0.18.3` | <span class="matrix-tier">`llm`、`textx`</span> | <span class="matrix-tier">`github.com/cloudwego/eino`、`github.com/cloudwego/eino-ext/components/model/openai`、`gopkg.in/yaml.v3`</span> |
 
@@ -59,6 +59,7 @@
 | `runtime` | `hookx` | `github.com/oagentkit/runtime/hookx` | `agentkit/hookx` |
 | `runtime` | `notifyx` | `github.com/oagentkit/runtime/notifyx` | `—` |
 | `runtime` | `notifyx/hook` | `github.com/oagentkit/runtime/notifyx/hook` | `—` |
+| `runtime` | `delta` | `github.com/oagentkit/runtime/delta` | `—` |
 | `textx` | `textutil` | `github.com/oagentkit/textx/textutil` | `agentkit/textutil` |
 | `textx` | `diffx` | `github.com/oagentkit/textx/diffx` | `agentkit/diffx` |
 | `textx` | `codeintel` | `github.com/oagentkit/textx/codeintel` | `agentkit/codeintel` |
@@ -108,6 +109,7 @@
 | `toolgate` | `policy` | `github.com/oagentkit/toolgate/policy` | `agentkit/policy` |
 | `toolgate` | `gatecheck` | `github.com/oagentkit/toolgate/gatecheck` | `—` |
 | `toolgate` | `preset` | `github.com/oagentkit/toolgate/preset` | `—` |
+| `toolgate` | `tooldisclose` | `github.com/oagentkit/toolgate/tooldisclose` | `—` |
 | `tools` | `acpx` | `github.com/oagentkit/tools/acpx` | `agentkit/acpx` |
 | `tools` | `acpx/codexparse` | `github.com/oagentkit/tools/acpx/codexparse` | `—` |
 | `tools` | `websearch` | `github.com/oagentkit/tools/websearch` | `agentkit/websearch` |
