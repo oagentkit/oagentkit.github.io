@@ -32,7 +32,7 @@ go get github.com/oagentkit/tools@latest
 | `sast` | 确定性 SAST 前置扫描（不执行被扫代码） |
 | `bashguard` | Shell 命令静态风险裁决（自 guardx/bashguard 迁入）：经真 shell AST 判定只读性，不执行命令 |
 | `bgjob` | 远程后台作业 marker 协议原语：经宿主既有 SSH 会话起「脱离会话的长任务」，退出码走 marker 文件做终态探测与收尾（tools#106） |
-| `cmdpolicy` | 命令级放行裁决与事实面：命令解析后判定放行/拒绝，裁决与事实同仓；只收机制，业务词表由宿主注入 |
+| `cmdpolicy` | 命令级放行裁决与事实面：前缀 token 规则 + 三态裁决（allow 放行 / prompt 需人审 / forbidden 禁止），规则自带样例、加载期自检；裁决与事实同仓，只收机制，业务词表由宿主注入 |
 | `harness` | 外部 CLI agent 执行的进程事实强判据收尾骨架：三条不可协商（超时不是完成/取消不是完成/截断不是完整成功）+ ApplyProcessFacts 打回 partial + Synthesize 按进程事实合成最小结果 + StartupFailed 基础设施故障上抛；判据以 runtime externalharness 强口径为准合并（Experimental） |
 
 ## 本仓硬规则

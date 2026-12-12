@@ -26,7 +26,7 @@ go get github.com/oagentkit/toolgate@latest
 | 包 | 说明 |
 | --- | --- |
 | `toolprior` | 工具优先级三层约束（收紧语义，下层已设的限制不得放宽） |
-| `toolsched` | 注解驱动的工具并发调度与去重 |
+| `toolsched` | 注解驱动的工具并发调度（依赖分层 + 并行切组；并行许可按 `Hints` 三态判定——破坏性一票否决、幂等显式优先、只读次之、**未声明注解保守不并行**；**不做语义去重**——调度层无去重键可算，语义重复调用由宿主在装配前合并） |
 | `policy` | 操作审计门：敏感工具调用的策略判定 |
 | `gatecheck` | 审批层与沙箱层的联合判据——「两层是否都同意」的单点（policy 审批裁决 × guardx/sandbox 档位与预算） |
 | `preset` | 具名权限预设：把「隔离档位 × 审批模式 × 出口策略」三件散参数收成一份不可变、可自检的整份配置 |
@@ -36,7 +36,7 @@ go get github.com/oagentkit/toolgate@latest
 以下约束出自该仓 `AGENTS.md`。**改代码前先读仓库根目录的 `AGENTS.md`**，此处是摘要，不是替代。
 
 - 优先级三层约束是**收紧**语义：上层只能进一步限制，**不得放宽**下层已设的限制。
-- 并发调度的去重键必须包含全部影响结果的参数，否则会错误合并不等价调用。
+- 并发调度**不做语义去重**（`Call` 无参数字段，执行体参数活在 `Task.Run` 闭包里，调度层没有「name+归一化参数」去重键可算，oagentkit/toolgate#41）——语义重复调用的合并由宿主在装配前自做。并行许可由 `Hints` 三态（ReadOnly/Idempotent/Destructive）判定：破坏性一票否决、幂等显式优先、只读次之，**未声明注解保守不并行**（匿名与具名同侧，toolgate#136）。
 - **`invoke` 已迁至 `github.com/oagentkit/guardx/invoke`**（v0.12.0）：框架无关的原语不该被本仓的 eino 地板拖住。`policy` 改为依赖 guardx/invoke（tier2 → tier0，方向合法）。
 
 ## 日志约定
