@@ -60,7 +60,7 @@ tier 由**依赖地板**决定，不是由功能多少决定。tier 0 / tier 1 �
 | [`rag`](/modules/rag.html) | <span class="matrix-tier">tier 2</span> | <span class="matrix-tier">`github.com/cloudwego/eino`、`github.com/milvus-io/milvus-sdk-go/v2`、`gopkg.in/yaml.v3`</span> |
 | [`skillkit`](/modules/skillkit.html) | <span class="matrix-tier">tier 2</span> | <span class="matrix-tier">`github.com/cloudwego/eino`、`gopkg.in/yaml.v3`、`github.com/Masterminds/semver/v3`</span> |
 | [`toolgate`](/modules/toolgate.html) | <span class="matrix-tier">tier 2</span> | <span class="matrix-tier">`github.com/cloudwego/eino`、`gopkg.in/yaml.v3`</span> |
-| [`tools`](/modules/tools.html) | <span class="matrix-tier">tier 2</span> | <span class="matrix-tier">`github.com/cloudwego/eino`、`mvdan.cc/sh/v3`</span> |
+| [`tools`](/modules/tools.html) | <span class="matrix-tier">tier 2</span> | <span class="matrix-tier">`github.com/cloudwego/eino`、`mvdan.cc/sh/v3`、`github.com/dop251/goja`</span> |
 | [`agent`](/modules/agent.html) | <span class="matrix-tier">tier 3</span> | <span class="matrix-tier">`github.com/cloudwego/eino`、`github.com/cloudwego/eino-ext/components/model/openai`、`gopkg.in/yaml.v3`</span> |
 
 判据脚本：`matrix-tools/scripts/verify_dep_floor.py`——它读的是 `heavyDeps` 登记，不是读 go.mod 猜。
@@ -83,7 +83,7 @@ tier 由**依赖地板**决定，不是由功能多少决定。tier 0 / tier 1 �
 | [`rag`](/modules/rag.html) | <span class="matrix-tier">tier 2</span> | <span class="matrix-tier">`textx`（tier 0）</span> |
 | [`skillkit`](/modules/skillkit.html) | <span class="matrix-tier">tier 2</span> | <span class="matrix-tier">`textx`（tier 0）、`guardx`（tier 0）</span> |
 | [`toolgate`](/modules/toolgate.html) | <span class="matrix-tier">tier 2</span> | <span class="matrix-tier">`guardx`（tier 0）、`mcpkit`（tier 2）、`toolname`（tier 0）</span> |
-| [`tools`](/modules/tools.html) | <span class="matrix-tier">tier 2</span> | <span class="matrix-tier">`textx`（tier 0）、`guardx`（tier 0）</span> |
+| [`tools`](/modules/tools.html) | <span class="matrix-tier">tier 2</span> | <span class="matrix-tier">`textx`（tier 0）、`guardx`（tier 0）、`toolname`（tier 0）、`toolgate`（tier 2）</span> |
 | [`agent`](/modules/agent.html) | <span class="matrix-tier">tier 3</span> | <span class="matrix-tier">`llm`（tier 2）、`textx`（tier 0）</span> |
 
 判据脚本：`matrix-tools/scripts/verify_import_direction.py`（层级方向 + 依赖声明对账）。
