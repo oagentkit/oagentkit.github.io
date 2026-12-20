@@ -57,7 +57,7 @@ tier 由**依赖地板**决定，不是由功能多少决定。tier 0 / tier 1 �
 | [`mcpkit`](/modules/mcpkit.html) | <span class="matrix-tier">tier 2</span> | <span class="matrix-tier">`github.com/mark3labs/mcp-go`、`github.com/eino-contrib/jsonschema`、`github.com/cloudwego/eino`</span> |
 | [`obs`](/modules/obs.html) | <span class="matrix-tier">tier 2</span> | <span class="matrix-tier">零</span> |
 | [`queue`](/modules/queue.html) | <span class="matrix-tier">tier 2</span> | <span class="matrix-tier">`github.com/lib/pq`、`modernc.org/sqlite`</span> |
-| [`rag`](/modules/rag.html) | <span class="matrix-tier">tier 2</span> | <span class="matrix-tier">`github.com/cloudwego/eino`、`github.com/milvus-io/milvus-sdk-go/v2`、`gopkg.in/yaml.v3`</span> |
+| [`rag`](/modules/rag.html) | <span class="matrix-tier">tier 2</span> | <span class="matrix-tier">`github.com/cloudwego/eino`、`github.com/milvus-io/milvus/client/v2`、`google.golang.org/grpc`、`gopkg.in/yaml.v3`</span> |
 | [`skillkit`](/modules/skillkit.html) | <span class="matrix-tier">tier 2</span> | <span class="matrix-tier">`github.com/cloudwego/eino`、`gopkg.in/yaml.v3`、`github.com/Masterminds/semver/v3`</span> |
 | [`toolgate`](/modules/toolgate.html) | <span class="matrix-tier">tier 2</span> | <span class="matrix-tier">`github.com/cloudwego/eino`、`gopkg.in/yaml.v3`</span> |
 | [`tools`](/modules/tools.html) | <span class="matrix-tier">tier 2</span> | <span class="matrix-tier">`github.com/cloudwego/eino`、`mvdan.cc/sh/v3`、`github.com/dop251/goja`</span> |
