@@ -21,7 +21,7 @@ oagentkit 是一套**独立矩阵**，与 [oekit](https://oekit.github.io/llms.t
 
 ## 破坏性变更
 
-登记在册的破坏性变更共 25 条（由各仓 CHANGELOG 自动抽取，机器可读同源见 versions.json 的 `breakingIndex` 字段）：
+登记在册的破坏性变更共 27 条（由各仓 CHANGELOG 自动抽取，机器可读同源见 versions.json 的 `breakingIndex` 字段）：
 
 - **textx v0.6.1** — 修复(agents)：审计日志归属改为 obs/audit（guardx/audit 已迁出）
   包在模块之间搬家：audit → guardx/obs
@@ -47,6 +47,10 @@ oagentkit 是一套**独立矩阵**，与 [oekit](https://oekit.github.io/llms.t
   包在模块之间搬家：obsx → llm/obs
 - **llm v0.9.0** — 重构(llm)!：包上移至 module 根，import 路径不再重复末段
   import 路径 github.com/oagentkit/llm/llm → github.com/oagentkit/llm。 包名 llm 恰好等于仓名 llm，留在 llm/ 子目录会产出 stutter 的公开路径 （Go 惯例：包名不重复 import 路径末段）。 矩阵 import 规则随之收敛：matrix_paths.new_import_path 在「包名末段 == 仓名」时 收口到 module 根，不再拼末段。这是该规则的**唯一例外**，写在唯一构造点里， gen_versions / gen_llms_txt / rewrite_imports / test_matrix_paths 全部随之生效。 llmtest 与 wrap 的末段 ≠ 仓名，路径不变（oagentkit/llm/llmtest、oagentkit/llm/wrap）。
+- **toolgate v0.19.1** — 新增(invoke)：补搬迁兼容壳——Deprecated 转发 guardx/invoke,旧 import 路径恢复编译（agent#68）
+  包在模块之间搬家：invoke → guardx/toolgate
+- **toolgate v0.19.1** — 修复(policy)：裁决→放行映射收敛唯一单源，规则合法 verdict 域补 plan_only（#53 #54）
+  github.com/oagentkit/toolgate/invoke 自本版起不再存在， 按旧路径 import 的下游将编译失败。迁移路径：改 import github.com/oagentkit/guardx/invoke（guardx 本就是矩阵内依赖，类型为 别名同型、哨兵错误与函数同实体，逐符号替换 import 行即可，无语义变化）。 兼容期与删除版本已登记 matrix-tools modules.json compatShells 段 （until v0.16.0 / removedIn v0.17.0）。 Closes #93
 - **toolgate v0.17.0** — 
   github.com/oagentkit/toolgate/invoke 自本版起不再存在， 按旧路径 import 的下游将编译失败。迁移路径：改 import github.com/oagentkit/guardx/invoke（guardx 本就是矩阵内依赖，类型为 别名同型、哨兵错误与函数同实体，逐符号替换 import 行即可，无语义变化）。 兼容期与删除版本已登记 matrix-tools modules.json compatShells 段 （until v0.16.0 / removedIn v0.17.0）。 Closes #93
 - **toolgate v0.15.0** — 新增(invoke)：补搬迁兼容壳——Deprecated 转发 guardx/invoke,旧 import 路径恢复编译（agent#68）
