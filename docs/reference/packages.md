@@ -20,7 +20,7 @@
 | --- | --- | --- | --- | --- | --- |
 | [`guardx`](/modules/guardx.html) | <span class="matrix-tier">tier 0</span> | 14 | `v0.34.2` | <span class="matrix-tier">—</span> | <span class="matrix-tier">零</span> |
 | [`runtime`](/modules/runtime.html) | <span class="matrix-tier">tier 0</span> | 8 | `v0.15.1` | <span class="matrix-tier">—</span> | <span class="matrix-tier">零</span> |
-| [`textx`](/modules/textx.html) | <span class="matrix-tier">tier 0</span> | 10 | `v0.17.0` | <span class="matrix-tier">—</span> | <span class="matrix-tier">零</span> |
+| [`textx`](/modules/textx.html) | <span class="matrix-tier">tier 0</span> | 10 | `v0.17.1` | <span class="matrix-tier">—</span> | <span class="matrix-tier">零</span> |
 | [`toolname`](/modules/toolname.html) | <span class="matrix-tier">tier 0</span> | 1 | `v0.2.1` | <span class="matrix-tier">—</span> | <span class="matrix-tier">零</span> |
 | [`promptx`](/modules/promptx.html) | <span class="matrix-tier">tier 1</span> | 6 | `v0.12.1` | <span class="matrix-tier">`textx`、`guardx`</span> | <span class="matrix-tier">零</span> |
 | [`llm`](/modules/llm.html) | <span class="matrix-tier">tier 2</span> | 7 | `v0.28.2` | <span class="matrix-tier">`textx`</span> | <span class="matrix-tier">`github.com/cloudwego/eino`、`github.com/cloudwego/eino-ext/components/model/openai`、`github.com/meguminnnnnnnnn/go-openai`、`go.opentelemetry.io/otel`、`go.opentelemetry.io/otel/sdk`、`go.opentelemetry.io/otel/trace`</span> |
