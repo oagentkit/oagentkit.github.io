@@ -21,10 +21,12 @@ oagentkit 是一套**独立矩阵**，与 [oekit](https://oekit.github.io/llms.t
 
 ## 破坏性变更
 
-登记在册的破坏性变更共 27 条（由各仓 CHANGELOG 自动抽取，机器可读同源见 versions.json 的 `breakingIndex` 字段）：
+登记在册的破坏性变更共 28 条（由各仓 CHANGELOG 自动抽取，机器可读同源见 versions.json 的 `breakingIndex` 字段）：
 
 - **textx v0.6.1** — 修复(agents)：审计日志归属改为 obs/audit（guardx/audit 已迁出）
   包在模块之间搬家：audit → guardx/obs
+- **runtime v0.15.1** — 重构(pacer)!：导出 Option → StreamOption——AGENTS.md 明禁裸 Option（#110）
+  pacer.Option 改名 StreamOption，WithClock/NewStream 签名 同步更新。下游用别名一行适配：type Option = pacer.StreamOption。
 - **runtime v0.13.0** — 重构(pacer)!：导出 Option → StreamOption——AGENTS.md 明禁裸 Option（#110）
   pacer.Option 改名 StreamOption，WithClock/NewStream 签名 同步更新。下游用别名一行适配：type Option = pacer.StreamOption。
 - **runtime v0.5.0** — 重构：移除本仓的 breaker 实现，迁到 oekit/concurrency/breaker
