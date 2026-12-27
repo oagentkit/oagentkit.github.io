@@ -8,7 +8,7 @@
 | --- | --- |
 | 层 | tier 2 · 集成层（依赖 tier 0/1 + 重第三方地板） |
 | oekit 对应 | `data` |
-| 仓内依赖 | `textx` |
+| 仓内依赖 | `textx`、`guardx` |
 | 被依赖 | —（矩阵叶子） |
 | 第三方地板 | `github.com/cloudwego/eino`、`github.com/milvus-io/milvus/client/v2`、`google.golang.org/grpc`、`gopkg.in/yaml.v3` |
 | 包数 | 6 |

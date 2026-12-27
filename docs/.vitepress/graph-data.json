@@ -179,6 +179,10 @@
       "to": "textx"
     },
     {
+      "from": "rag",
+      "to": "guardx"
+    },
+    {
       "from": "skillkit",
       "to": "textx"
     },
@@ -227,6 +231,7 @@
     "guardx": [
       "promptx",
       "obs",
+      "rag",
       "skillkit",
       "toolgate",
       "tools"
