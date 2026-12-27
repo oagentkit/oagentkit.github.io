@@ -80,7 +80,7 @@ tier 由**依赖地板**决定，不是由功能多少决定。tier 0 / tier 1 �
 | [`mcpkit`](/modules/mcpkit.html) | <span class="matrix-tier">tier 2</span> | <span class="matrix-tier">—</span> |
 | [`obs`](/modules/obs.html) | <span class="matrix-tier">tier 2</span> | <span class="matrix-tier">`guardx`（tier 0）</span> |
 | [`queue`](/modules/queue.html) | <span class="matrix-tier">tier 2</span> | <span class="matrix-tier">—</span> |
-| [`rag`](/modules/rag.html) | <span class="matrix-tier">tier 2</span> | <span class="matrix-tier">`textx`（tier 0）</span> |
+| [`rag`](/modules/rag.html) | <span class="matrix-tier">tier 2</span> | <span class="matrix-tier">`textx`（tier 0）、`guardx`（tier 0）</span> |
 | [`skillkit`](/modules/skillkit.html) | <span class="matrix-tier">tier 2</span> | <span class="matrix-tier">`textx`（tier 0）、`guardx`（tier 0）</span> |
 | [`toolgate`](/modules/toolgate.html) | <span class="matrix-tier">tier 2</span> | <span class="matrix-tier">`guardx`（tier 0）、`mcpkit`（tier 2）、`toolname`（tier 0）</span> |
 | [`tools`](/modules/tools.html) | <span class="matrix-tier">tier 2</span> | <span class="matrix-tier">`textx`（tier 0）、`guardx`（tier 0）、`toolname`（tier 0）、`toolgate`（tier 2）</span> |
