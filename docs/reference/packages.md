@@ -18,7 +18,7 @@
 
 | 模块 | 层 | 包数 | 最新版 | 仓内依赖 | 第三方地板 |
 | --- | --- | --- | --- | --- | --- |
-| [`guardx`](/modules/guardx.html) | <span class="matrix-tier">tier 0</span> | 14 | `v0.34.9` | <span class="matrix-tier">—</span> | <span class="matrix-tier">零</span> |
+| [`guardx`](/modules/guardx.html) | <span class="matrix-tier">tier 0</span> | 14 | `v0.34.10` | <span class="matrix-tier">—</span> | <span class="matrix-tier">零</span> |
 | [`runtime`](/modules/runtime.html) | <span class="matrix-tier">tier 0</span> | 8 | `v0.15.2` | <span class="matrix-tier">—</span> | <span class="matrix-tier">零</span> |
 | [`textx`](/modules/textx.html) | <span class="matrix-tier">tier 0</span> | 10 | `v0.18.0` | <span class="matrix-tier">—</span> | <span class="matrix-tier">零</span> |
 | [`toolname`](/modules/toolname.html) | <span class="matrix-tier">tier 0</span> | 1 | `v0.2.2` | <span class="matrix-tier">—</span> | <span class="matrix-tier">零</span> |
@@ -27,7 +27,7 @@
 | [`mcpkit`](/modules/mcpkit.html) | <span class="matrix-tier">tier 2</span> | 3 | `v0.16.6` | <span class="matrix-tier">—</span> | <span class="matrix-tier">`github.com/mark3labs/mcp-go`、`github.com/eino-contrib/jsonschema`、`github.com/cloudwego/eino`</span> |
 | [`obs`](/modules/obs.html) | <span class="matrix-tier">tier 2</span> | 2 | `v0.12.4` | <span class="matrix-tier">`guardx`</span> | <span class="matrix-tier">零</span> |
 | [`queue`](/modules/queue.html) | <span class="matrix-tier">tier 2</span> | 5 | `v0.13.8` | <span class="matrix-tier">—</span> | <span class="matrix-tier">`github.com/lib/pq`、`modernc.org/sqlite`</span> |
-| [`rag`](/modules/rag.html) | <span class="matrix-tier">tier 2</span> | 6 | `v0.14.4` | <span class="matrix-tier">`textx`、`guardx`</span> | <span class="matrix-tier">`github.com/cloudwego/eino`、`github.com/milvus-io/milvus/client/v2`、`google.golang.org/grpc`、`gopkg.in/yaml.v3`</span> |
+| [`rag`](/modules/rag.html) | <span class="matrix-tier">tier 2</span> | 6 | `v0.14.5` | <span class="matrix-tier">`textx`、`guardx`</span> | <span class="matrix-tier">`github.com/cloudwego/eino`、`github.com/milvus-io/milvus/client/v2`、`google.golang.org/grpc`、`gopkg.in/yaml.v3`</span> |
 | [`skillkit`](/modules/skillkit.html) | <span class="matrix-tier">tier 2</span> | 4 | `v0.12.1` | <span class="matrix-tier">`textx`、`guardx`</span> | <span class="matrix-tier">`github.com/cloudwego/eino`、`gopkg.in/yaml.v3`、`github.com/Masterminds/semver/v3`</span> |
 | [`toolgate`](/modules/toolgate.html) | <span class="matrix-tier">tier 2</span> | 6 | `v0.19.2` | <span class="matrix-tier">`guardx`、`mcpkit`、`toolname`</span> | <span class="matrix-tier">`github.com/cloudwego/eino`、`gopkg.in/yaml.v3`</span> |
 | [`tools`](/modules/tools.html) | <span class="matrix-tier">tier 2</span> | 10 | `v0.22.4` | <span class="matrix-tier">`textx`、`guardx`、`toolname`、`toolgate`</span> | <span class="matrix-tier">`github.com/cloudwego/eino`、`mvdan.cc/sh/v3`、`github.com/dop251/goja`</span> |
