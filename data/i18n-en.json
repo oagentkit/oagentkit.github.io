@@ -24,7 +24,6 @@
     "textx": "Text & diff processing — incremental slicing / unified diff parsing / code symbol index / rolling session windows & compaction / review report fingerprints",
     "runtime": "Agent process runtime — LLM token stream pacing / generic event bus / minimal subprocess environment / runtime hot-swap / lifecycle hooks",
     "guardx": "Security guardrails — credential redaction / outbound URL SSRF protection / tool permission decision chain / prompt-injection hygiene (zero-external-dependency tier-0 base)",
-    "toolname": "Tool-name sanitization primitive — the single source of truth for tool name → in-program identifier (JS identifier check + normalization); both assembly sides must match verbatim",
     "queue": "DB-as-queue + Postgres lease leader election — task-table-driven worker pool with active/standby single-active callbacks",
     "promptx": "Prompt context — segmented system-prompt assembly / mid-run steering queue / read-before-write file consistency state",
     "obs": "Sensitive-operation audit — structured audit trails, all field values redacted via logredact (no eino framework dependency)",
@@ -32,7 +31,7 @@
     "mcpkit": "MCP tool pool — client wrapper / tool catalog / connection single-flight / self-healing & lease management",
     "rag": "Knowledge retrieval & ontology layer — vectorization / hybrid recall / reranking (pluggable vector backends, isolated subpackages to keep the sdk floor out) + entity-relation ontology contracts & criteria",
     "llm": "Model client — multi-model fallback chain / task-level budgets / cost accounting / staged routing / LLM call observability",
-    "toolgate": "Tool governance — three-tier priority constraints / annotation-driven concurrent scheduling / operation audit gate / non-bypassable tool-call chain at construction time",
+    "toolgate": "Tool governance — three-tier priority constraints / annotation-driven concurrent scheduling / operation audit gate / non-bypassable tool-call chain at construction time / tool-name sanitization",
     "tools": "External tool integration — unified invocation of CLI coding agents / public data retrieval / git worktree sandboxing / deterministic SAST scanning / static shell command adjudication",
     "agent": "Agent orchestration — ReAct run templates / plan-first / reflection loops / intent routing / multi-expert blackboard / dispatch guards"
   },
@@ -40,7 +39,6 @@
     "textx": "text / diff / session / report pure-function set",
     "runtime": "agent process runtime — stream pacing / generic event bus / subprocess env / hot-swap / hooks",
     "guardx": "redaction / egress guardrails / permission decisions / sandbox tiers / cross-process protocol",
-    "toolname": "tool name → in-program identifier, single source of truth (canonical-name check + normalization)",
     "queue": "DB-as-queue + Postgres leader-election lease",
     "promptx": "segmented system-prompt assembly / mid-run steering / read-before-write consistency",
     "obs": "structured audit trails for sensitive operations",
@@ -48,7 +46,7 @@
     "mcpkit": "MCP client / tool pool / connection single-flight",
     "rag": "knowledge retrieval & ontology — vectorize / hybrid recall / rerank + entity-relation ontology contracts",
     "llm": "model client / fallback chain / budgets / cost / staged routing / call observability",
-    "toolgate": "tool priority / concurrent scheduling / audit gate / non-bypassable call chain",
+    "toolgate": "tool priority / concurrent scheduling / audit gate / non-bypassable call chain / tool-name sanitization",
     "tools": "unified CLI coding-agent invocation / public retrieval / git sandbox / SAST scan / shell static adjudication",
     "agent": "ReAct run templates / reflection loops / intent routing / multi-expert blackboard / dispatch guards / clarification"
   }

@@ -70,16 +70,15 @@ That way the script runs without `__file__`: locating the sibling dependency and
 | Model calls, fallback, budget control, cost accounting | [`llm`](/modules/llm.html) | tier 2 |
 | ReAct / reflection / routing / multi-expert collaboration | [`agent`](/modules/agent.html) | tier 3 |
 | Connect MCP servers, fetch tool catalogs | [`mcpkit`](/modules/mcpkit.html) | tier 2 |
-| Tool priority governance, concurrent scheduling, sensitive-operation audit | [`toolgate`](/modules/toolgate.html) | tier 2 |
+| Tool priority governance, concurrent scheduling, sensitive-operation audit, tool-name sanitization | [`toolgate`](/modules/toolgate.html) | tier 2 |
 | System-prompt assembly, mid-run steering | [`promptx`](/modules/promptx.html) | tier 1 |
 | Token usage, traces, staged tagging | [`obs`](/modules/obs.html) | tier 2 |
 | Redaction, SSRF protection, shell sandbox parsing | [`guardx`](/modules/guardx.html) | tier 0 |
-| Tool-name sanitization, JS identifier normalization (both assembly sides must match) | [`toolname`](/modules/toolname.html) | tier 0 |
 | Session compaction, diff parsing, code symbol index | [`textx`](/modules/textx.html) | tier 0 |
 | Event bus, flow control, subprocesses, hot-swap, hooks | [`runtime`](/modules/runtime.html) | tier 0 |
 | Task queues, active/standby leader election | [`queue`](/modules/queue.html) | tier 2 |
 
-See the [module overview](/modules/) for all 14 modules.
+See the [module overview](/modules/) for all 13 modules.
 
 ## Matrix-wide conventions
 

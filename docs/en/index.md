@@ -20,7 +20,7 @@ hero:
       link: /llms.txt
 
 features:
-  - title: 14 independently released modules
+  - title: 13 independently released modules
     details: Each repo has its own SemVer and its own CI, with dependencies strictly bottom-up. Your upgrade pace is never held back by the slowest dependency.
   - title: AGENTS.md in every repo
     details: Authoritative rules for AI agents — layering invariants, error handling, logging, concurrency safety, and that repo's own engineering red lines.
@@ -50,7 +50,7 @@ switch in the navbar to flip between languages at any time.
 
 ## Module Matrix
 
-14 independently released Go modules, grouped into four tiers by **framework coupling**.
+13 independently released Go modules, grouped into four tiers by **framework coupling**.
 Tier N must not depend on tier > N.
 
 <DependencyGraph />
