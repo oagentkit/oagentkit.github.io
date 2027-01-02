@@ -51,7 +51,6 @@ tier 由**依赖地板**决定，不是由功能多少决定。tier 0 / tier 1 �
 | [`guardx`](/modules/guardx.html) | <span class="matrix-tier">tier 0</span> | <span class="matrix-tier">零</span> |
 | [`runtime`](/modules/runtime.html) | <span class="matrix-tier">tier 0</span> | <span class="matrix-tier">零</span> |
 | [`textx`](/modules/textx.html) | <span class="matrix-tier">tier 0</span> | <span class="matrix-tier">零</span> |
-| [`toolname`](/modules/toolname.html) | <span class="matrix-tier">tier 0</span> | <span class="matrix-tier">零</span> |
 | [`promptx`](/modules/promptx.html) | <span class="matrix-tier">tier 1</span> | <span class="matrix-tier">零</span> |
 | [`llm`](/modules/llm.html) | <span class="matrix-tier">tier 2</span> | <span class="matrix-tier">`github.com/cloudwego/eino`、`github.com/cloudwego/eino-ext/components/model/openai`、`github.com/meguminnnnnnnnn/go-openai`、`go.opentelemetry.io/otel`、`go.opentelemetry.io/otel/sdk`、`go.opentelemetry.io/otel/trace`</span> |
 | [`mcpkit`](/modules/mcpkit.html) | <span class="matrix-tier">tier 2</span> | <span class="matrix-tier">`github.com/mark3labs/mcp-go`、`github.com/eino-contrib/jsonschema`、`github.com/cloudwego/eino`</span> |
@@ -74,7 +73,6 @@ tier 由**依赖地板**决定，不是由功能多少决定。tier 0 / tier 1 �
 | [`guardx`](/modules/guardx.html) | <span class="matrix-tier">tier 0</span> | <span class="matrix-tier">—</span> |
 | [`runtime`](/modules/runtime.html) | <span class="matrix-tier">tier 0</span> | <span class="matrix-tier">—</span> |
 | [`textx`](/modules/textx.html) | <span class="matrix-tier">tier 0</span> | <span class="matrix-tier">—</span> |
-| [`toolname`](/modules/toolname.html) | <span class="matrix-tier">tier 0</span> | <span class="matrix-tier">—</span> |
 | [`promptx`](/modules/promptx.html) | <span class="matrix-tier">tier 1</span> | <span class="matrix-tier">`textx`（tier 0）、`guardx`（tier 0）</span> |
 | [`llm`](/modules/llm.html) | <span class="matrix-tier">tier 2</span> | <span class="matrix-tier">`textx`（tier 0）</span> |
 | [`mcpkit`](/modules/mcpkit.html) | <span class="matrix-tier">tier 2</span> | <span class="matrix-tier">—</span> |
@@ -82,8 +80,8 @@ tier 由**依赖地板**决定，不是由功能多少决定。tier 0 / tier 1 �
 | [`queue`](/modules/queue.html) | <span class="matrix-tier">tier 2</span> | <span class="matrix-tier">—</span> |
 | [`rag`](/modules/rag.html) | <span class="matrix-tier">tier 2</span> | <span class="matrix-tier">`textx`（tier 0）、`guardx`（tier 0）</span> |
 | [`skillkit`](/modules/skillkit.html) | <span class="matrix-tier">tier 2</span> | <span class="matrix-tier">`textx`（tier 0）、`guardx`（tier 0）</span> |
-| [`toolgate`](/modules/toolgate.html) | <span class="matrix-tier">tier 2</span> | <span class="matrix-tier">`guardx`（tier 0）、`mcpkit`（tier 2）、`toolname`（tier 0）</span> |
-| [`tools`](/modules/tools.html) | <span class="matrix-tier">tier 2</span> | <span class="matrix-tier">`textx`（tier 0）、`guardx`（tier 0）、`toolname`（tier 0）、`toolgate`（tier 2）</span> |
+| [`toolgate`](/modules/toolgate.html) | <span class="matrix-tier">tier 2</span> | <span class="matrix-tier">`guardx`（tier 0）、`mcpkit`（tier 2）</span> |
+| [`tools`](/modules/tools.html) | <span class="matrix-tier">tier 2</span> | <span class="matrix-tier">`textx`（tier 0）、`guardx`（tier 0）、`toolgate`（tier 2）</span> |
 | [`agent`](/modules/agent.html) | <span class="matrix-tier">tier 3</span> | <span class="matrix-tier">`llm`（tier 2）、`textx`（tier 0）</span> |
 
 判据脚本：`matrix-tools/scripts/verify_import_direction.py`（层级方向 + 依赖声明对账）。

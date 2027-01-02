@@ -105,5 +105,5 @@ See the [module overview](/modules/index.html) for the full issue chain.
 
 ## Related
 
-- [Module overview](/modules/) — the full matrix of 14 modules
+- [Module overview](/modules/) — the full matrix of 13 modules
 - [CI gates & module rules](/en/guide/contributing.html) — which path a rule change takes

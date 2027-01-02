@@ -8,7 +8,7 @@
 
 | 项 | 值 |
 | --- | --- |
-| 模块 | 14 |
+| 模块 | 13 |
 | 包 | 91 |
 | 层 | 4（tier 0 – tier 3） |
 | 组织 | `oagentkit` |
@@ -21,7 +21,6 @@
 | [`guardx`](/modules/guardx.html) | <span class="matrix-tier">tier 0</span> | 14 | `v0.34.15` | <span class="matrix-tier">—</span> | <span class="matrix-tier">零</span> |
 | [`runtime`](/modules/runtime.html) | <span class="matrix-tier">tier 0</span> | 8 | `v0.15.2` | <span class="matrix-tier">—</span> | <span class="matrix-tier">零</span> |
 | [`textx`](/modules/textx.html) | <span class="matrix-tier">tier 0</span> | 10 | `v0.18.2` | <span class="matrix-tier">—</span> | <span class="matrix-tier">零</span> |
-| [`toolname`](/modules/toolname.html) | <span class="matrix-tier">tier 0</span> | 1 | `v0.2.2` | <span class="matrix-tier">—</span> | <span class="matrix-tier">零</span> |
 | [`promptx`](/modules/promptx.html) | <span class="matrix-tier">tier 1</span> | 6 | `v0.12.3` | <span class="matrix-tier">`textx`、`guardx`</span> | <span class="matrix-tier">零</span> |
 | [`llm`](/modules/llm.html) | <span class="matrix-tier">tier 2</span> | 7 | `v0.28.3` | <span class="matrix-tier">`textx`</span> | <span class="matrix-tier">`github.com/cloudwego/eino`、`github.com/cloudwego/eino-ext/components/model/openai`、`github.com/meguminnnnnnnnn/go-openai`、`go.opentelemetry.io/otel`、`go.opentelemetry.io/otel/sdk`、`go.opentelemetry.io/otel/trace`</span> |
 | [`mcpkit`](/modules/mcpkit.html) | <span class="matrix-tier">tier 2</span> | 3 | `v0.16.8` | <span class="matrix-tier">—</span> | <span class="matrix-tier">`github.com/mark3labs/mcp-go`、`github.com/eino-contrib/jsonschema`、`github.com/cloudwego/eino`</span> |
@@ -29,8 +28,8 @@
 | [`queue`](/modules/queue.html) | <span class="matrix-tier">tier 2</span> | 5 | `v0.13.9` | <span class="matrix-tier">—</span> | <span class="matrix-tier">`github.com/lib/pq`、`modernc.org/sqlite`</span> |
 | [`rag`](/modules/rag.html) | <span class="matrix-tier">tier 2</span> | 6 | `v0.14.7` | <span class="matrix-tier">`textx`、`guardx`</span> | <span class="matrix-tier">`github.com/cloudwego/eino`、`github.com/milvus-io/milvus/client/v2`、`google.golang.org/grpc`、`gopkg.in/yaml.v3`</span> |
 | [`skillkit`](/modules/skillkit.html) | <span class="matrix-tier">tier 2</span> | 4 | `v0.12.1` | <span class="matrix-tier">`textx`、`guardx`</span> | <span class="matrix-tier">`github.com/cloudwego/eino`、`gopkg.in/yaml.v3`、`github.com/Masterminds/semver/v3`</span> |
-| [`toolgate`](/modules/toolgate.html) | <span class="matrix-tier">tier 2</span> | 6 | `v0.19.2` | <span class="matrix-tier">`guardx`、`mcpkit`、`toolname`</span> | <span class="matrix-tier">`github.com/cloudwego/eino`、`gopkg.in/yaml.v3`</span> |
-| [`tools`](/modules/tools.html) | <span class="matrix-tier">tier 2</span> | 10 | `v0.22.11` | <span class="matrix-tier">`textx`、`guardx`、`toolname`、`toolgate`</span> | <span class="matrix-tier">`github.com/cloudwego/eino`、`mvdan.cc/sh/v3`、`github.com/dop251/goja`</span> |
+| [`toolgate`](/modules/toolgate.html) | <span class="matrix-tier">tier 2</span> | 7 | `v0.20.0` | <span class="matrix-tier">`guardx`、`mcpkit`</span> | <span class="matrix-tier">`github.com/cloudwego/eino`、`gopkg.in/yaml.v3`</span> |
+| [`tools`](/modules/tools.html) | <span class="matrix-tier">tier 2</span> | 10 | `v0.22.11` | <span class="matrix-tier">`textx`、`guardx`、`toolgate`</span> | <span class="matrix-tier">`github.com/cloudwego/eino`、`mvdan.cc/sh/v3`、`github.com/dop251/goja`</span> |
 | [`agent`](/modules/agent.html) | <span class="matrix-tier">tier 3</span> | 9 | `v0.21.1` | <span class="matrix-tier">`llm`、`textx`</span> | <span class="matrix-tier">`github.com/cloudwego/eino`、`github.com/cloudwego/eino-ext/components/model/openai`、`gopkg.in/yaml.v3`</span> |
 
 ## 全包清单
@@ -71,7 +70,6 @@
 | `textx` | `budget` | `github.com/oagentkit/textx/budget` | `—` |
 | `textx` | `spill` | `github.com/oagentkit/textx/spill` | `—` |
 | `textx` | `offload` | `github.com/oagentkit/textx/offload` | `—` |
-| `toolname` | `toolname` | `github.com/oagentkit/toolname` | `oekit/pkg/toolname` |
 | `promptx` | `sysprompt` | `github.com/oagentkit/promptx/sysprompt` | `agentkit/sysprompt` |
 | `promptx` | `steering` | `github.com/oagentkit/promptx/steering` | `agentkit/steering` |
 | `promptx` | `filestate` | `github.com/oagentkit/promptx/filestate` | `agentkit/filestate` |
@@ -111,6 +109,7 @@
 | `toolgate` | `gatecheck` | `github.com/oagentkit/toolgate/gatecheck` | `—` |
 | `toolgate` | `preset` | `github.com/oagentkit/toolgate/preset` | `—` |
 | `toolgate` | `tooldisclose` | `github.com/oagentkit/toolgate/tooldisclose` | `—` |
+| `toolgate` | `toolname` | `github.com/oagentkit/toolgate/toolname` | `oekit/pkg/toolname` |
 | `tools` | `acpx` | `github.com/oagentkit/tools/acpx` | `agentkit/acpx` |
 | `tools` | `acpx/codexparse` | `github.com/oagentkit/tools/acpx/codexparse` | `—` |
 | `tools` | `websearch` | `github.com/oagentkit/tools/websearch` | `agentkit/websearch` |

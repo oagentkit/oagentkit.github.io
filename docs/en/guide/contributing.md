@@ -89,7 +89,7 @@ Matrix-wide rules:
 | `create_repos.py` / `publish_repo.sh` | repo creation and publishing |
 
 **`modules.json` is the single source of truth.** 90% of the documentation across the
-14 repos is isomorphic (tiering declarations, hard rules, dependency tables, the
+13 repos is isomorphic (tiering declarations, hard rules, dependency tables, the
 "not owned by this repo" table) — hand-writing it inevitably drifts, so it is
 generated.
 
@@ -126,7 +126,7 @@ replacement read it instead of parsing script source.
 
 This site's module pages work the same way: `scripts/gen_module_pages.py` in
 [`oagentkit.github.io`](https://github.com/oagentkit/oagentkit.github.io) generates
-the 14 module pages + sidebar + homepage matrix table from the same `modules.json`.
+the 13 module pages + sidebar + homepage matrix table from the same `modules.json`.
 
 ```bash
 npm run gen:modules          # regenerate

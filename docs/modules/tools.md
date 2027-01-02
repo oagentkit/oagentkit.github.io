@@ -8,7 +8,7 @@
 | --- | --- |
 | 层 | tier 2 · 集成层（依赖 tier 0/1 + 重第三方地板） |
 | oekit 对应 | `kitex-examples` |
-| 仓内依赖 | `textx`、`guardx`、`toolname`、`toolgate` |
+| 仓内依赖 | `textx`、`guardx`、`toolgate` |
 | 被依赖 | —（矩阵叶子） |
 | 第三方地板 | `github.com/cloudwego/eino`、`mvdan.cc/sh/v3`、`github.com/dop251/goja` |
 | 包数 | 10 |
